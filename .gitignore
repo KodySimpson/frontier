@@ -1,0 +1,30 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# Minecraft development runtime
+run/
+runs/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Visual Studio Code
+.vscode/
+
+# Eclipse
+.classpath
+.project
+.settings/
+bin/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and crash output
+*.log
+crash-reports/
