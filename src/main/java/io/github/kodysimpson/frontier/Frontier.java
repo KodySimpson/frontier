@@ -1,0 +1,33 @@
+package io.github.kodysimpson.frontier;
+
+import net.fabricmc.api.ModInitializer;
+import net.minecraft.resources.Identifier;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * Frontier's common entrypoint.
+ *
+ * <p>Everything referenced here must be safe to load on both a Minecraft client and a
+ * dedicated server. Client-only setup belongs in {@code FrontierClient}.</p>
+ */
+public final class Frontier implements ModInitializer {
+	public static final String MOD_ID = "frontier";
+	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+	@Override
+	public void onInitialize() {
+		LOGGER.info("Frontier is initializing.");
+		LOGGER.info("Frontier is ready. Future common registrations start here.");
+	}
+
+	/**
+	 * Creates a namespaced identifier owned by Frontier.
+	 *
+	 * @param path the path portion, for example {@code flint_knife}
+	 * @return an identifier such as {@code frontier:flint_knife}
+	 */
+	public static Identifier id(String path) {
+		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+	}
+}

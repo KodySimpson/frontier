@@ -2,6 +2,7 @@
 .gradle/
 build/
 out/
+classes/
 
 # Minecraft development runtime
 run/
@@ -10,6 +11,8 @@ runs/
 # IntelliJ IDEA
 .idea/
 *.iml
+*.ipr
+*.iws
 
 # Visual Studio Code
 .vscode/
@@ -28,3 +31,7 @@ desktop.ini
 # Logs and crash output
 *.log
 crash-reports/
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr

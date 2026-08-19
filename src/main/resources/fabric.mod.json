@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "frontier",
+  "version": "${version}",
+  "name": "Frontier",
+  "description": "A cohesive Survival+ expansion built throughout the Minecraft Fabric 26.2 Mega Course.",
+  "authors": [
+    "Kody Simpson"
+  ],
+  "contact": {
+    "sources": "https://github.com/KodySimpson/frontier"
+  },
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.github.kodysimpson.frontier.Frontier"
+    ],
+    "client": [
+      "io.github.kodysimpson.frontier.client.FrontierClient"
+    ],
+    "fabric-datagen": [
+      "io.github.kodysimpson.frontier.datagen.FrontierDataGenerator"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
