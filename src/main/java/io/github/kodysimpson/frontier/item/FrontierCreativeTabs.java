@@ -1,0 +1,34 @@
+package io.github.kodysimpson.frontier.item;
+
+import io.github.kodysimpson.frontier.Frontier;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+
+/**
+ * Creative inventory tabs owned by Frontier.
+ */
+public final class FrontierCreativeTabs {
+	public static final ResourceKey<CreativeModeTab> FRONTIER_KEY = ResourceKey.create(
+			BuiltInRegistries.CREATIVE_MODE_TAB.key(),
+			Frontier.id("frontier")
+	);
+
+	public static final CreativeModeTab FRONTIER = FabricCreativeModeTab.builder()
+			.icon(() -> new ItemStack(FrontierItems.FLINT_KNIFE))
+			.title(Component.translatable("creativeTab.frontier"))
+			.displayItems((parameters, output) -> output.accept(FrontierItems.FLINT_KNIFE))
+			.build();
+
+	public static void initialize() {
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, FRONTIER_KEY, FRONTIER);
+		Frontier.LOGGER.info("Registered creative tab {}.", BuiltInRegistries.CREATIVE_MODE_TAB.getKey(FRONTIER));
+	}
+
+	private FrontierCreativeTabs() {
+	}
+}

@@ -1,5 +1,7 @@
 package io.github.kodysimpson.frontier;
 
+import io.github.kodysimpson.frontier.item.FrontierCreativeTabs;
+import io.github.kodysimpson.frontier.item.FrontierItems;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -18,7 +20,11 @@ public final class Frontier implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		LOGGER.info("Frontier is initializing.");
-		LOGGER.info("Frontier is ready. Future common registrations start here.");
+
+		FrontierItems.initialize();
+		FrontierCreativeTabs.initialize();
+
+		LOGGER.info("Frontier is ready.");
 	}
 
 	/**

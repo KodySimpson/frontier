@@ -2,7 +2,7 @@
 
 Frontier is the Survival+ mod built throughout the Minecraft Fabric 26.2 Mega Course.
 
-This branch is the Part 2 checkpoint: **Your First Mod and How Modding Works**. It contains a minimal mod that loads successfully without jumping ahead to Part 3's first custom item.
+This branch is the Part 3 checkpoint: **Items**. It builds on Part 2 by manually registering Frontier's first item—the Flint Knife—and wiring its translation, creative tab, client item, handheld model, and texture together.
 
 ## Requirements
 
@@ -40,24 +40,36 @@ Run these from the repository root on Windows:
 
 The distributable mod JAR is created in `build/libs/`. Use the shortest JAR name; the `-sources` JAR is for developers and IDEs.
 
-## Part 2 project map
+## Part 3 item map
 
 ```text
 src/
 |-- main/
-|   |-- java/io/github/kodysimpson/frontier/Frontier.java
+|   |-- java/io/github/kodysimpson/frontier/
+|   |   |-- Frontier.java
+|   |   `-- item/
+|   |       |-- FrontierItemKeys.java
+|   |       |-- FrontierItems.java
+|   |       `-- FrontierCreativeTabs.java
 |   `-- resources/fabric.mod.json
 `-- client/
     |-- java/io/github/kodysimpson/frontier/
     |   |-- client/FrontierClient.java
     |   `-- datagen/FrontierDataGenerator.java
-    `-- resources/assets/frontier/lang/en_us.json
+    `-- resources/assets/frontier/
+        |-- items/flint_knife.json
+        |-- lang/en_us.json
+        |-- models/item/flint_knife.json
+        `-- textures/item/flint_knife.png
 ```
 
-- `Frontier` is the common entrypoint and must be safe on both client and dedicated server.
-- `FrontierClient` is the physical-client entrypoint for future rendering, key mappings, and screens.
-- `FrontierDataGenerator` is the build-time entrypoint. Providers arrive in Part 4.
-- `fabric.mod.json` tells Fabric Loader what the mod is, which code to call, and which versions it requires.
-- `en_us.json` is an intentionally empty client asset ready for Part 3's first translation.
+- `FrontierItemKeys` gives each item a registry-specific key such as `frontier:flint_knife`.
+- `FrontierItems` constructs and registers the item with Minecraft's item registry.
+- `FrontierCreativeTabs` provides a reusable Frontier tab and places the Flint Knife inside it.
+- `en_us.json` translates both the item and creative-tab names.
+- The client item selects the model, the handheld model selects the texture, and the PNG supplies the pixels.
+- These resource files are maintained manually in this checkpoint so Part 4 can show exactly what data generation replaces.
+
+The Flint Knife is intentionally a basic, unstackable `Item` in Part 3. Its custom survival behavior arrives in Part 5.
 
 The complete mod will live on `main` when the series is finished. Each episode has a permanent branch such as `part-02-first-mod` or `part-03-items`.
