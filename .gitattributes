@@ -1,4 +1,3 @@
 # Keep Gradle launchers portable across operating systems.
 /gradlew text eol=lf
 *.bat text eol=crlf
-
