@@ -12,6 +12,20 @@ This branch is the Part 2 checkpoint: **Your First Mod and How Modding Works**. 
 
 The Gradle wrapper downloads the correct Gradle version, so a system Gradle installation is not required.
 
+## Starting from scratch
+
+Use Fabric's [official Template Mod Generator](https://fabricmc.net/develop/template/) to create the initial project. For this checkpoint, choose:
+
+- Mod Name: `Frontier`
+- Custom Mod ID: `frontier`
+- Package Name: `io.github.kodysimpson.frontier`
+- Minecraft Version: `26.2`
+- Data Generation: on
+- Split client and common sources: on
+- Kotlin and Kotlin Build Script: off
+
+Download the ZIP, extract it to a simple development path such as `C:\Projects\frontier`, and open the folder containing `build.gradle` in IntelliJ. Fabric recommends the web generator as the normal creation workflow; cloning `fabric-example-mod` is the manual fallback.
+
 ## Useful commands
 
 Run these from the repository root on Windows:
