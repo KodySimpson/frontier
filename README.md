@@ -2,7 +2,7 @@
 
 Frontier is the Survival+ mod built throughout the Minecraft Fabric 26.2 Mega Course.
 
-This branch is the Part 3 checkpoint: **Items**. It builds on Part 2 by manually registering Frontier's first item—the Flint Knife—and wiring its translation, creative tab, client item, handheld model, and texture together.
+This branch is the Part 4 checkpoint: **Data Generation**. It builds on Part 3 by replacing the Flint Knife's hand-written resource JSON with repeatable Java providers, then generates its recipe, recipe unlock, item tag, loot table, and first Frontier advancement.
 
 ## Requirements
 
@@ -40,36 +40,40 @@ Run these from the repository root on Windows:
 
 The distributable mod JAR is created in `build/libs/`. Use the shortest JAR name; the `-sources` JAR is for developers and IDEs.
 
-## Part 3 item map
+## Part 4 datagen map
 
 ```text
 src/
 |-- main/
+|   |-- generated/
+|   |   |-- assets/frontier/          # Models, client items, and translations
+|   |   `-- data/frontier/            # Recipes, advancements, loot tables, and tags
 |   |-- java/io/github/kodysimpson/frontier/
-|   |   |-- Frontier.java
-|   |   `-- item/
-|   |       |-- FrontierItemKeys.java
-|   |       |-- FrontierItems.java
-|   |       `-- FrontierCreativeTabs.java
+|   |   |-- loot/FrontierLootTables.java
+|   |   `-- tag/FrontierItemTags.java
 |   `-- resources/fabric.mod.json
 `-- client/
     |-- java/io/github/kodysimpson/frontier/
     |   |-- client/FrontierClient.java
-    |   `-- datagen/FrontierDataGenerator.java
-    `-- resources/assets/frontier/
-        |-- items/flint_knife.json
-        |-- lang/en_us.json
-        |-- models/item/flint_knife.json
-        `-- textures/item/flint_knife.png
+    |   `-- datagen/
+    |       |-- FrontierDataGenerator.java
+    |       |-- FrontierModelProvider.java
+    |       |-- FrontierEnglishLanguageProvider.java
+    |       |-- FrontierRecipeProvider.java
+    |       |-- FrontierItemTagProvider.java
+    |       |-- FrontierChestLootTableProvider.java
+    |       `-- FrontierAdvancementProvider.java
+    `-- resources/assets/frontier/textures/item/flint_knife.png
 ```
 
-- `FrontierItemKeys` gives each item a registry-specific key such as `frontier:flint_knife`.
-- `FrontierItems` constructs and registers the item with Minecraft's item registry.
-- `FrontierCreativeTabs` provides a reusable Frontier tab and places the Flint Knife inside it.
-- `en_us.json` translates both the item and creative-tab names.
-- The client item selects the model, the handheld model selects the texture, and the PNG supplies the pixels.
-- These resource files are maintained manually in this checkpoint so Part 4 can show exactly what data generation replaces.
+- `FrontierDataGenerator` creates one pack and registers each focused provider.
+- Client-resource providers generate the Flint Knife's handheld model, client item, and US English translations.
+- Server-data providers generate a shaped Flint Knife recipe, its automatic recipe-unlock advancement, the `frontier:fieldcraft_tools` item tag, a `frontier:chests/trail_cache` loot table, and the visible `frontier:fieldcraft/root` advancement.
+- The texture remains hand-authored; datagen writes structured data, not pixel art.
+- Run `.\gradlew.bat runDatagen` after changing a provider. Commit both provider code and the generated output so the branch works immediately after cloning.
 
-The Flint Knife is intentionally a basic, unstackable `Item` in Part 3. Its custom survival behavior arrives in Part 5.
+The Trail Cache loot table is deliberately standalone in this checkpoint. Test it with `/loot give @s loot frontier:chests/trail_cache`; a later world-generation part can attach it to a structure container.
 
-The complete mod will live on `main` when the series is finished. Each episode has a permanent branch such as `part-02-first-mod` or `part-03-items`.
+The Flint Knife remains a basic, unstackable `Item`. Its custom survival behavior arrives in Part 5.
+
+The complete mod will live on `main` when the series is finished. Each episode has a permanent branch such as `part-03-items` or `part-04-data-generation`.

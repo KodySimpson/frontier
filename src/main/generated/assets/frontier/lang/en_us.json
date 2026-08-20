@@ -1,0 +1,7 @@
+{
+  "advancements.frontier.fieldcraft.root.description": "Craft or find a Flint Knife",
+  "advancements.frontier.fieldcraft.root.title": "Fieldcraft Begins",
+  "creativeTab.frontier": "Frontier",
+  "item.frontier.flint_knife": "Flint Knife",
+  "tag.item.frontier.fieldcraft_tools": "Fieldcraft Tools"
+}
