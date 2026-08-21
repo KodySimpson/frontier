@@ -9,7 +9,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 public final class FrontierDataGenerator implements DataGeneratorEntrypoint {
 	@Override
 	public void onInitializeDataGenerator(FabricDataGenerator fabricDataGenerator) {
-		// Part 4 adds providers for models, translations, recipes, loot, tags, and advancements.
+		// A later data generation part adds providers after viewers understand the files by hand.
 		fabricDataGenerator.createPack();
 	}
 }
