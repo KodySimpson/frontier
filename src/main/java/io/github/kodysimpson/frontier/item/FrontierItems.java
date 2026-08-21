@@ -3,6 +3,8 @@ package io.github.kodysimpson.frontier.item;
 import java.util.function.Function;
 
 import io.github.kodysimpson.frontier.Frontier;
+import io.github.kodysimpson.frontier.component.CanteenContents;
+import io.github.kodysimpson.frontier.component.FrontierDataComponents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -60,6 +62,14 @@ public final class FrontierItems {
 					.component(DataComponents.CONSUMABLE, BANDAGE_CONSUMABLE)
 	);
 
+	public static final Item CANTEEN = register(
+			FrontierItemKeys.CANTEEN,
+			Item::new,
+			new Item.Properties()
+					.stacksTo(1)
+					.component(FrontierDataComponents.CANTEEN_CONTENTS, CanteenContents.EMPTY)
+	);
+
 	private static Item register(
 			ResourceKey<Item> itemKey,
 			Function<Item.Properties, Item> itemFactory,
@@ -79,6 +89,7 @@ public final class FrontierItems {
 		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(WILD_HERBS));
 		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(ROCK_SALT));
 		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(BANDAGE));
+		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(CANTEEN));
 	}
 
 	private FrontierItems() {

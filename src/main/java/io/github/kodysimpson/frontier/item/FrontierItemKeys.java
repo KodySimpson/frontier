@@ -15,6 +15,7 @@ public final class FrontierItemKeys {
 	public static final ResourceKey<Item> WILD_HERBS = create("wild_herbs");
 	public static final ResourceKey<Item> ROCK_SALT = create("rock_salt");
 	public static final ResourceKey<Item> BANDAGE = create("bandage");
+	public static final ResourceKey<Item> CANTEEN = create("canteen");
 
 	private static ResourceKey<Item> create(String path) {
 		return ResourceKey.create(Registries.ITEM, Frontier.id(path));

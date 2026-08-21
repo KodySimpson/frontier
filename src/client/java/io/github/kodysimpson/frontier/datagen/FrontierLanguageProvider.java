@@ -30,6 +30,7 @@ public final class FrontierLanguageProvider extends FabricLanguageProvider {
 		translations.add(FrontierBlocks.TRAIL_MARKER, "Trail Marker");
 
 		translations.add(FrontierItems.BANDAGE, "Bandage");
+		translations.add(FrontierItems.CANTEEN, "Canteen");
 		translations.add(FrontierItems.FLINT_KNIFE, "Flint Knife");
 		translations.add(FrontierItems.PLANT_FIBER, "Plant Fiber");
 		translations.add(FrontierItems.ROCK_SALT, "Rock Salt");
@@ -45,6 +46,23 @@ public final class FrontierLanguageProvider extends FabricLanguageProvider {
 				"Received the Fieldcraft kit: 1 Flint Knife, 16 Plant Fiber, 4 Rope, 4 Wild Herbs, 4 Rock Salt, 2 Bandages, and 8 Trail Markers."
 		);
 		translations.add("command.frontier.survival.status", "Frontier survival tools are ready.");
+		translations.add("command.frontier.survival.stats", "Hydration: %s/20 | Stamina: %s/20");
+		translations.add("command.frontier.survival.set.hydration.success", "Set hydration to %s/20.");
+		translations.add("command.frontier.survival.set.stamina.success", "Set stamina to %s/20.");
+		translations.add("command.frontier.survival.canteen.empty", "Canteen updated: Empty.");
+		translations.add(
+				"command.frontier.survival.canteen.success",
+				"Canteen updated: %s/4 servings, %s."
+		);
+		translations.add(
+				"command.frontier.survival.canteen.not_holding",
+				"Hold a Canteen in your main hand."
+		);
+
+		translations.add("tooltip.frontier.canteen.empty", "Empty");
+		translations.add("tooltip.frontier.canteen.water", "Water: %s/4");
+		translations.add("tooltip.frontier.canteen.purified", "Purified");
+		translations.add("tooltip.frontier.canteen.untreated", "Untreated");
 
 		translations.add("advancement.frontier.fieldcraft.root.title", "Fieldcraft");
 		translations.add(

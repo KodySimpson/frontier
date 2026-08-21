@@ -2,8 +2,10 @@ package io.github.kodysimpson.frontier;
 
 import io.github.kodysimpson.frontier.block.FrontierBlocks;
 import io.github.kodysimpson.frontier.command.FrontierCommands;
+import io.github.kodysimpson.frontier.component.FrontierDataComponents;
 import io.github.kodysimpson.frontier.item.FrontierCreativeTabs;
 import io.github.kodysimpson.frontier.item.FrontierItems;
+import io.github.kodysimpson.frontier.survival.FrontierAttachments;
 import io.github.kodysimpson.frontier.worldgen.FrontierWorldGeneration;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
@@ -24,6 +26,8 @@ public final class Frontier implements ModInitializer {
 	public void onInitialize() {
 		LOGGER.info("Frontier is initializing.");
 
+		FrontierDataComponents.initialize();
+		FrontierAttachments.initialize();
 		FrontierItems.initialize();
 		FrontierBlocks.initialize();
 		FrontierWorldGeneration.initialize();
