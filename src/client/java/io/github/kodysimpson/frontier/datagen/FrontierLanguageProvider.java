@@ -90,6 +90,10 @@ public final class FrontierLanguageProvider extends FabricLanguageProvider {
 				"Filled the Canteen with %s servings of untreated water."
 		);
 		translations.add("action.frontier.canteen.fill.full", "Your Canteen is already full.");
+		translations.add(
+				"action.frontier.cooking_pot.fill.not_empty",
+				"The Cooking Pot already contains water."
+		);
 
 		translations.add("advancement.frontier.fieldcraft.root.title", "Fieldcraft");
 		translations.add(

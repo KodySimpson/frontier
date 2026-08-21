@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import io.github.kodysimpson.frontier.block.entity.CookingPotBlockEntity;
 import io.github.kodysimpson.frontier.block.entity.FrontierBlockEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -86,26 +87,34 @@ public final class CookingPotBlock extends BaseEntityBlock {
 			InteractionHand hand,
 			BlockHitResult hitResult
 	) {
-		if (!stack.is(Items.WATER_BUCKET)
-				|| !player.mayBuild()
-				|| !(level.getBlockEntity(pos) instanceof CookingPotBlockEntity cookingPot)
-				|| cookingPot.getWaterUnits() != 0) {
+		if (!stack.is(Items.WATER_BUCKET)) {
 			return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
 		}
 
-		if (!level.isClientSide()) {
-			Item usedItem = stack.getItem();
-			cookingPot.setWater(CookingPotBlockEntity.MAX_WATER, false);
-			player.setItemInHand(
-					hand,
-					ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET))
-			);
-			player.awardStat(Stats.FILL_CAULDRON);
-			player.awardStat(Stats.ITEM_USED.get(usedItem));
-			level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
-			level.gameEvent(null, GameEvent.FLUID_PLACE, pos);
+		if (level.isClientSide()) {
+			return InteractionResult.SUCCESS;
 		}
 
+		if (!player.mayBuild()
+				|| !(level.getBlockEntity(pos) instanceof CookingPotBlockEntity cookingPot)) {
+			return InteractionResult.CONSUME;
+		}
+
+		if (cookingPot.getWaterUnits() != 0) {
+			player.sendOverlayMessage(Component.translatable("action.frontier.cooking_pot.fill.not_empty"));
+			return InteractionResult.CONSUME;
+		}
+
+		Item usedItem = stack.getItem();
+		cookingPot.setWater(CookingPotBlockEntity.MAX_WATER, false);
+		player.setItemInHand(
+				hand,
+				ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET))
+		);
+		player.awardStat(Stats.FILL_CAULDRON);
+		player.awardStat(Stats.ITEM_USED.get(usedItem));
+		level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
+		level.gameEvent(null, GameEvent.FLUID_PLACE, pos);
 		return InteractionResult.SUCCESS;
 	}
 

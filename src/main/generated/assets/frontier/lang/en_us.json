@@ -7,6 +7,7 @@
   "action.frontier.canteen.full_hydration": "You are already fully hydrated.",
   "action.frontier.canteen.invalid_gamemode": "Drinking is only available in Survival and Adventure.",
   "action.frontier.canteen.missing": "No Canteen found in your hotbar or offhand.",
+  "action.frontier.cooking_pot.fill.not_empty": "The Cooking Pot already contains water.",
   "advancement.frontier.fieldcraft.field_medic.description": "Craft a Bandage for emergencies on the trail.",
   "advancement.frontier.fieldcraft.field_medic.title": "Field Medic",
   "advancement.frontier.fieldcraft.gather_plant_fiber.description": "Cut a fiber source with a Flint Knife.",
