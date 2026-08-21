@@ -10,6 +10,7 @@ import net.minecraft.world.item.Item;
  */
 public final class FrontierItemKeys {
 	public static final ResourceKey<Item> FLINT_KNIFE = create("flint_knife");
+	public static final ResourceKey<Item> PLANT_FIBER = create("plant_fiber");
 
 	private static ResourceKey<Item> create(String path) {
 		return ResourceKey.create(Registries.ITEM, Frontier.id(path));

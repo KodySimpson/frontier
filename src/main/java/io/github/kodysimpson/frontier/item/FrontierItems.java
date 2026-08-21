@@ -14,8 +14,14 @@ import net.minecraft.world.item.Item;
 public final class FrontierItems {
 	public static final Item FLINT_KNIFE = register(
 			FrontierItemKeys.FLINT_KNIFE,
+			FlintKnifeItem::new,
+			new Item.Properties().durability(64)
+	);
+
+	public static final Item PLANT_FIBER = register(
+			FrontierItemKeys.PLANT_FIBER,
 			Item::new,
-			new Item.Properties().stacksTo(1)
+			new Item.Properties()
 	);
 
 	private static Item register(
@@ -32,6 +38,7 @@ public final class FrontierItems {
 	 */
 	public static void initialize() {
 		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(FLINT_KNIFE));
+		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(PLANT_FIBER));
 	}
 
 	private FrontierItems() {

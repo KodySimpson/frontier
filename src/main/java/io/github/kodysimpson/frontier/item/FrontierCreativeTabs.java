@@ -21,7 +21,10 @@ public final class FrontierCreativeTabs {
 	public static final CreativeModeTab FRONTIER = FabricCreativeModeTab.builder()
 			.icon(() -> new ItemStack(FrontierItems.FLINT_KNIFE))
 			.title(Component.translatable("creativeTab.frontier"))
-			.displayItems((parameters, output) -> output.accept(FrontierItems.FLINT_KNIFE))
+			.displayItems((parameters, output) -> {
+				output.accept(FrontierItems.FLINT_KNIFE);
+				output.accept(FrontierItems.PLANT_FIBER);
+			})
 			.build();
 
 	public static void initialize() {
