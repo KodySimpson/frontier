@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "F": "minecraft:flint",
+    "F": "#frontier:knife_blade_materials",
     "S": "minecraft:stick"
   },
   "pattern": [
