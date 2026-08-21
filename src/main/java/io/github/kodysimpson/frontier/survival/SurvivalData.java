@@ -48,7 +48,11 @@ public final class SurvivalData {
 
 	private static int set(ServerPlayer player, AttachmentType<Integer> type, int value) {
 		int clampedValue = clamp(value);
-		player.setAttached(type, clampedValue);
+
+		if (clampedValue != get(player, type)) {
+			player.setAttached(type, clampedValue);
+		}
+
 		return clampedValue;
 	}
 
