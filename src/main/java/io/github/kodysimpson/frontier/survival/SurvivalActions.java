@@ -5,76 +5,119 @@ import io.github.kodysimpson.frontier.component.FrontierDataComponents;
 import io.github.kodysimpson.frontier.item.FrontierItems;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.gameevent.GameEvent;
 
 /**
- * Server-authoritative survival actions requested by clients.
+ * The single server-authoritative path for every way a player can drink from a Canteen.
  */
 public final class SurvivalActions {
-	private static final int QUICK_DRINK_HYDRATION = 5;
-	private static final int QUICK_DRINK_COOLDOWN_TICKS = 20;
+	private static final int DRINK_HYDRATION = 5;
+	private static final int DRINK_COOLDOWN_TICKS = 20;
 
 	public static boolean tryQuickDrink(ServerPlayer player) {
-		if (player.isCreative() || player.isSpectator()) {
-			fail(player, "action.frontier.quick_drink.invalid_gamemode");
-			return false;
-		}
-
-		int hydrationBefore = SurvivalData.getHydration(player);
-		if (hydrationBefore >= SurvivalData.MAX_STAT) {
-			fail(player, "action.frontier.quick_drink.full");
-			return false;
-		}
-
-		if (player.getCooldowns().isOnCooldown(FrontierItems.CANTEEN.getDefaultInstance())) {
-			fail(player, "action.frontier.quick_drink.cooldown");
+		if (!validatePlayer(player)) {
 			return false;
 		}
 
 		CanteenSearch search = findCanteen(player);
-		if (search.filledCanteen().isEmpty()) {
-			fail(
-					player,
-					search.foundCanteen()
-							? "action.frontier.quick_drink.empty_canteen"
-							: "action.frontier.quick_drink.missing_canteen"
-			);
+		if (!search.foundCanteen()) {
+			fail(player, "action.frontier.canteen.missing");
 			return false;
 		}
 
-		ItemStack canteen = search.filledCanteen();
+		return tryDrink(player, search.canteen());
+	}
+
+	/**
+	 * Checks whether an ordinary held-item drink may start and reports any rejection.
+	 */
+	public static boolean canDrink(ServerPlayer player, ItemStack canteen) {
+		return validateDrink(player, canteen);
+	}
+
+	/**
+	 * Revalidates and completes one serving for ordinary use or Quick Drink.
+	 */
+	public static boolean tryDrink(ServerPlayer player, ItemStack canteen) {
+		if (!validateDrink(player, canteen)) {
+			return false;
+		}
+
+		int hydrationBefore = SurvivalData.getHydration(player);
 		CanteenContents contents = getContents(canteen);
 		canteen.set(
 				FrontierDataComponents.CANTEEN_CONTENTS,
 				new CanteenContents(contents.servings() - 1, contents.purified())
 		);
 
-		int hydrationAfter = SurvivalData.addHydration(player, QUICK_DRINK_HYDRATION);
-		player.getCooldowns().addCooldown(canteen, QUICK_DRINK_COOLDOWN_TICKS);
+		int hydrationAfter = SurvivalData.addHydration(player, DRINK_HYDRATION);
+		player.getCooldowns().addCooldown(canteen, DRINK_COOLDOWN_TICKS);
+		player.playSound(SoundEvents.GENERIC_DRINK.value(), 0.5F, 1.0F);
+		player.gameEvent(GameEvent.DRINK);
+		player.awardStat(Stats.ITEM_USED.get(canteen.getItem()));
 		player.sendOverlayMessage(Component.translatable(
-				"action.frontier.quick_drink.success",
+				"action.frontier.canteen.drink.success",
 				hydrationAfter - hydrationBefore,
 				hydrationAfter
 		));
 		return true;
 	}
 
+	private static boolean validateDrink(ServerPlayer player, ItemStack canteen) {
+		if (!validatePlayer(player)) {
+			return false;
+		}
+
+		if (player.getCooldowns().isOnCooldown(canteen)) {
+			fail(player, "action.frontier.canteen.cooldown");
+			return false;
+		}
+
+		if (!canteen.is(FrontierItems.CANTEEN) || getContents(canteen).servings() == 0) {
+			fail(player, "action.frontier.canteen.empty");
+			return false;
+		}
+
+		return true;
+	}
+
+	private static boolean validatePlayer(ServerPlayer player) {
+		if (player.isCreative() || player.isSpectator()) {
+			fail(player, "action.frontier.canteen.invalid_gamemode");
+			return false;
+		}
+
+		if (SurvivalData.getHydration(player) >= SurvivalData.MAX_STAT) {
+			fail(player, "action.frontier.canteen.full_hydration");
+			return false;
+		}
+
+		return true;
+	}
+
 	private static CanteenSearch findCanteen(ServerPlayer player) {
 		Inventory inventory = player.getInventory();
-		boolean foundCanteen = false;
+		ItemStack emptyFallback = ItemStack.EMPTY;
 
 		ItemStack selected = player.getMainHandItem();
 		if (isFilledCanteen(selected)) {
 			return new CanteenSearch(selected, true);
 		}
-		foundCanteen = selected.is(FrontierItems.CANTEEN);
+		if (selected.is(FrontierItems.CANTEEN)) {
+			emptyFallback = selected;
+		}
 
 		ItemStack offhand = player.getOffhandItem();
 		if (isFilledCanteen(offhand)) {
 			return new CanteenSearch(offhand, true);
 		}
-		foundCanteen |= offhand.is(FrontierItems.CANTEEN);
+		if (emptyFallback.isEmpty() && offhand.is(FrontierItems.CANTEEN)) {
+			emptyFallback = offhand;
+		}
 
 		for (int slot = 0; slot < Inventory.getSelectionSize(); slot++) {
 			if (slot == inventory.getSelectedSlot()) {
@@ -85,10 +128,12 @@ public final class SurvivalActions {
 			if (isFilledCanteen(stack)) {
 				return new CanteenSearch(stack, true);
 			}
-			foundCanteen |= stack.is(FrontierItems.CANTEEN);
+			if (emptyFallback.isEmpty() && stack.is(FrontierItems.CANTEEN)) {
+				emptyFallback = stack;
+			}
 		}
 
-		return new CanteenSearch(ItemStack.EMPTY, foundCanteen);
+		return new CanteenSearch(emptyFallback, !emptyFallback.isEmpty());
 	}
 
 	private static boolean isFilledCanteen(ItemStack stack) {
@@ -103,7 +148,7 @@ public final class SurvivalActions {
 		player.sendOverlayMessage(Component.translatable(translationKey));
 	}
 
-	private record CanteenSearch(ItemStack filledCanteen, boolean foundCanteen) {
+	private record CanteenSearch(ItemStack canteen, boolean foundCanteen) {
 	}
 
 	private SurvivalActions() {

@@ -13,6 +13,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 
 /**
@@ -64,9 +65,10 @@ public final class FrontierItems {
 
 	public static final Item CANTEEN = register(
 			FrontierItemKeys.CANTEEN,
-			Item::new,
+			CanteenItem::new,
 			new Item.Properties()
 					.stacksTo(1)
+					.component(DataComponents.CONSUMABLE, Consumables.DEFAULT_DRINK)
 					.component(FrontierDataComponents.CANTEEN_CONTENTS, CanteenContents.EMPTY)
 	);
 

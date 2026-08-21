@@ -39,6 +39,15 @@ public final class FrontierRecipeProvider extends FabricRecipeProvider {
 		return new RecipeProvider(registryLookup, output) {
 			@Override
 			public void buildRecipes() {
+				shaped(RecipeCategory.TOOLS, FrontierItems.CANTEEN)
+						.define('L', Items.LEATHER)
+						.define('R', FrontierItems.ROPE)
+						.pattern("L L")
+						.pattern("LRL")
+						.pattern(" L ")
+						.unlockedBy("has_rope", has(FrontierItems.ROPE))
+						.save(output);
+
 				shaped(RecipeCategory.TOOLS, FrontierItems.FLINT_KNIFE)
 						.define('F', FrontierItemTags.KNIFE_BLADE_MATERIALS)
 						.define('S', Items.STICK)

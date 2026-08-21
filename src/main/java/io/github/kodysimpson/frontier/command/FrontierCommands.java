@@ -42,6 +42,9 @@ public final class FrontierCommands {
 						.executes(FrontierCommands::showStatus)
 						.then(Commands.literal("stats")
 								.executes(FrontierCommands::showStats))
+						.then(Commands.literal("reset")
+								.requires(FrontierCommands::hasModeratorPermission)
+								.executes(FrontierCommands::resetNeeds))
 						.then(Commands.literal("kit")
 								.requires(FrontierCommands::hasModeratorPermission)
 								.executes(FrontierCommands::giveFieldcraftKit))
@@ -164,6 +167,19 @@ public final class FrontierCommands {
 
 		source.sendSuccess(
 				() -> Component.translatable("command.frontier.survival.set.stamina.success", stamina),
+				true
+		);
+		return Command.SINGLE_SUCCESS;
+	}
+
+	private static int resetNeeds(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+		CommandSourceStack source = context.getSource();
+		ServerPlayer player = source.getPlayerOrException();
+		SurvivalData.setHydration(player, SurvivalData.MAX_STAT);
+		SurvivalData.setStamina(player, SurvivalData.MAX_STAT);
+
+		source.sendSuccess(
+				() -> Component.translatable("command.frontier.survival.reset.success"),
 				true
 		);
 		return Command.SINGLE_SUCCESS;

@@ -49,6 +49,7 @@ public final class FrontierLanguageProvider extends FabricLanguageProvider {
 		translations.add("command.frontier.survival.stats", "Hydration: %s/20 | Stamina: %s/20");
 		translations.add("command.frontier.survival.set.hydration.success", "Set hydration to %s/20.");
 		translations.add("command.frontier.survival.set.stamina.success", "Set stamina to %s/20.");
+		translations.add("command.frontier.survival.reset.success", "Reset Hydration and Stamina to 20/20.");
 		translations.add("command.frontier.survival.canteen.empty", "Canteen updated: Empty.");
 		translations.add(
 				"command.frontier.survival.canteen.success",
@@ -67,21 +68,26 @@ public final class FrontierLanguageProvider extends FabricLanguageProvider {
 		translations.add("key.category.frontier.survival", "Frontier Survival");
 		translations.add("key.frontier.quick_drink", "Quick Drink");
 
+		translations.add("action.frontier.canteen.cooldown", "Your Canteen is cooling down.");
+		translations.add("action.frontier.canteen.empty", "Your Canteen is empty.");
+		translations.add("action.frontier.canteen.full_hydration", "You are already fully hydrated.");
 		translations.add(
-				"action.frontier.quick_drink.invalid_gamemode",
-				"Quick Drink is only available in Survival and Adventure."
+				"action.frontier.canteen.invalid_gamemode",
+				"Drinking is only available in Survival and Adventure."
 		);
-		translations.add("action.frontier.quick_drink.full", "You are already fully hydrated.");
-		translations.add("action.frontier.quick_drink.cooldown", "Quick Drink is cooling down.");
 		translations.add(
-				"action.frontier.quick_drink.missing_canteen",
+				"action.frontier.canteen.missing",
 				"No Canteen found in your hotbar or offhand."
 		);
-		translations.add("action.frontier.quick_drink.empty_canteen", "Your Canteen is empty.");
 		translations.add(
-				"action.frontier.quick_drink.success",
+				"action.frontier.canteen.drink.success",
 				"Drank 1 serving: +%s Hydration (%s/20)."
 		);
+		translations.add(
+				"action.frontier.canteen.fill.success",
+				"Filled the Canteen with %s servings of untreated water."
+		);
+		translations.add("action.frontier.canteen.fill.full", "Your Canteen is already full.");
 
 		translations.add("advancement.frontier.fieldcraft.root.title", "Fieldcraft");
 		translations.add(

@@ -7,6 +7,7 @@ import io.github.kodysimpson.frontier.item.FrontierCreativeTabs;
 import io.github.kodysimpson.frontier.item.FrontierItems;
 import io.github.kodysimpson.frontier.network.FrontierNetworking;
 import io.github.kodysimpson.frontier.survival.FrontierAttachments;
+import io.github.kodysimpson.frontier.survival.SurvivalNeeds;
 import io.github.kodysimpson.frontier.worldgen.FrontierWorldGeneration;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
@@ -35,6 +36,7 @@ public final class Frontier implements ModInitializer {
 		FrontierWorldGeneration.initialize();
 		FrontierCreativeTabs.initialize();
 		FrontierCommands.initialize();
+		SurvivalNeeds.initialize();
 
 		LOGGER.info("Frontier is ready.");
 	}
