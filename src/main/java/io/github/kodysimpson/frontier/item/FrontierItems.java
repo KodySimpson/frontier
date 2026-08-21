@@ -11,14 +11,13 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.Consumable;
-import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 
 /**
  * Item instances registered by Frontier.
  */
 public final class FrontierItems {
-	private static final Consumable BANDAGE_CONSUMABLE = Consumables.defaultFood()
+	private static final Consumable BANDAGE_CONSUMABLE = Consumable.builder()
 			.consumeSeconds(1.6F)
 			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0)))
 			.build();
