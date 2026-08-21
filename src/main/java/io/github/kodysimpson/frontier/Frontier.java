@@ -1,5 +1,6 @@
 package io.github.kodysimpson.frontier;
 
+import io.github.kodysimpson.frontier.command.FrontierCommands;
 import io.github.kodysimpson.frontier.item.FrontierCreativeTabs;
 import io.github.kodysimpson.frontier.item.FrontierItems;
 import net.fabricmc.api.ModInitializer;
@@ -23,6 +24,7 @@ public final class Frontier implements ModInitializer {
 
 		FrontierItems.initialize();
 		FrontierCreativeTabs.initialize();
+		FrontierCommands.initialize();
 
 		LOGGER.info("Frontier is ready.");
 	}

@@ -1,4 +1,7 @@
 {
+  "command.frontier.survival.fiber.success": "Received %s Plant Fiber.",
+  "command.frontier.survival.kit.success": "Received the Fieldcraft kit: 1 Flint Knife and %s Plant Fiber.",
+  "command.frontier.survival.status": "Frontier survival tools are ready.",
   "creativeTab.frontier": "Frontier",
   "item.frontier.flint_knife": "Flint Knife",
   "item.frontier.plant_fiber": "Plant Fiber",
