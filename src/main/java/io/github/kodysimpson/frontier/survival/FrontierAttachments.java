@@ -3,7 +3,9 @@ package io.github.kodysimpson.frontier.survival;
 import com.mojang.serialization.Codec;
 import io.github.kodysimpson.frontier.Frontier;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.minecraft.network.codec.ByteBufCodecs;
 
 /**
  * Persistent survival statistics attached to each player.
@@ -23,6 +25,7 @@ public final class FrontierAttachments {
 				builder -> builder
 						.initializer(() -> SurvivalData.DEFAULT_STAT)
 						.persistent(SURVIVAL_STAT_CODEC)
+						.syncWith(ByteBufCodecs.VAR_INT, AttachmentSyncPredicate.targetOnly())
 		);
 	}
 

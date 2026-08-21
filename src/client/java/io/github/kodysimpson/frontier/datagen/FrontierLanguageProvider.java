@@ -64,6 +64,25 @@ public final class FrontierLanguageProvider extends FabricLanguageProvider {
 		translations.add("tooltip.frontier.canteen.purified", "Purified");
 		translations.add("tooltip.frontier.canteen.untreated", "Untreated");
 
+		translations.add("key.category.frontier.survival", "Frontier Survival");
+		translations.add("key.frontier.quick_drink", "Quick Drink");
+
+		translations.add(
+				"action.frontier.quick_drink.invalid_gamemode",
+				"Quick Drink is only available in Survival and Adventure."
+		);
+		translations.add("action.frontier.quick_drink.full", "You are already fully hydrated.");
+		translations.add("action.frontier.quick_drink.cooldown", "Quick Drink is cooling down.");
+		translations.add(
+				"action.frontier.quick_drink.missing_canteen",
+				"No Canteen found in your hotbar or offhand."
+		);
+		translations.add("action.frontier.quick_drink.empty_canteen", "Your Canteen is empty.");
+		translations.add(
+				"action.frontier.quick_drink.success",
+				"Drank 1 serving: +%s Hydration (%s/20)."
+		);
+
 		translations.add("advancement.frontier.fieldcraft.root.title", "Fieldcraft");
 		translations.add(
 				"advancement.frontier.fieldcraft.root.description",
