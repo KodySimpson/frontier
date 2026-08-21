@@ -17,6 +17,10 @@ public final class FrontierBlockTags {
 			Registries.BLOCK,
 			Frontier.id("wild_herb_sources")
 	);
+	public static final TagKey<Block> COOKING_POT_HEAT_SOURCES = TagKey.create(
+			Registries.BLOCK,
+			Frontier.id("cooking_pot_heat_sources")
+	);
 
 	private FrontierBlockTags() {
 	}

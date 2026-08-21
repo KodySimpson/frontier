@@ -28,5 +28,6 @@ public final class FrontierBlockLootTableProvider extends FabricBlockLootSubProv
 				block -> createOreDrop(block, FrontierItems.ROCK_SALT)
 						.setRandomSequence(Frontier.id("blocks/rock_salt_ore"))
 		);
+		dropSelf(FrontierBlocks.COOKING_POT);
 	}
 }

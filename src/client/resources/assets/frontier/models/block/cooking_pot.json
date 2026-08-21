@@ -1,0 +1,92 @@
+{
+  "textures": {
+    "particle": "frontier:block/cooking_pot",
+    "pot": "frontier:block/cooking_pot"
+  },
+  "elements": [
+    {
+      "from": [3, 0, 3],
+      "to": [13, 2, 13],
+      "faces": {
+        "down": { "texture": "#pot" },
+        "up": { "texture": "#pot" },
+        "north": { "texture": "#pot" },
+        "south": { "texture": "#pot" },
+        "west": { "texture": "#pot" },
+        "east": { "texture": "#pot" }
+      }
+    },
+    {
+      "from": [3, 2, 3],
+      "to": [13, 9, 5],
+      "faces": {
+        "down": { "texture": "#pot" },
+        "up": { "texture": "#pot" },
+        "north": { "uv": [0, 0, 16, 16], "texture": "#pot" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#pot" },
+        "west": { "texture": "#pot" },
+        "east": { "texture": "#pot" }
+      }
+    },
+    {
+      "from": [3, 2, 11],
+      "to": [13, 9, 13],
+      "faces": {
+        "down": { "texture": "#pot" },
+        "up": { "texture": "#pot" },
+        "north": { "uv": [0, 0, 16, 16], "texture": "#pot" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#pot" },
+        "west": { "texture": "#pot" },
+        "east": { "texture": "#pot" }
+      }
+    },
+    {
+      "from": [3, 2, 5],
+      "to": [5, 9, 11],
+      "faces": {
+        "down": { "texture": "#pot" },
+        "up": { "texture": "#pot" },
+        "north": { "texture": "#pot" },
+        "south": { "texture": "#pot" },
+        "west": { "uv": [0, 0, 16, 16], "texture": "#pot" },
+        "east": { "uv": [0, 0, 16, 16], "texture": "#pot" }
+      }
+    },
+    {
+      "from": [11, 2, 5],
+      "to": [13, 9, 11],
+      "faces": {
+        "down": { "texture": "#pot" },
+        "up": { "texture": "#pot" },
+        "north": { "texture": "#pot" },
+        "south": { "texture": "#pot" },
+        "west": { "uv": [0, 0, 16, 16], "texture": "#pot" },
+        "east": { "uv": [0, 0, 16, 16], "texture": "#pot" }
+      }
+    },
+    {
+      "from": [1, 6, 6],
+      "to": [3, 8, 10],
+      "faces": {
+        "down": { "texture": "#pot" },
+        "up": { "texture": "#pot" },
+        "north": { "texture": "#pot" },
+        "south": { "texture": "#pot" },
+        "west": { "texture": "#pot" },
+        "east": { "texture": "#pot" }
+      }
+    },
+    {
+      "from": [13, 6, 6],
+      "to": [15, 8, 10],
+      "faces": {
+        "down": { "texture": "#pot" },
+        "up": { "texture": "#pot" },
+        "north": { "texture": "#pot" },
+        "south": { "texture": "#pot" },
+        "west": { "texture": "#pot" },
+        "east": { "texture": "#pot" }
+      }
+    }
+  ]
+}

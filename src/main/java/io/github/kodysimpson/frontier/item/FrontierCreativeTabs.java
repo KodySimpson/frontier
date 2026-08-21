@@ -32,6 +32,7 @@ public final class FrontierCreativeTabs {
 				output.accept(FrontierItems.CANTEEN);
 				output.accept(FrontierBlocks.TRAIL_MARKER.asItem());
 				output.accept(FrontierBlocks.ROCK_SALT_ORE.asItem());
+				output.accept(FrontierBlocks.COOKING_POT.asItem());
 			})
 			.build();
 

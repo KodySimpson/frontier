@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "frontier:block/cooking_pot"
+    },
+    "active=true": {
+      "model": "frontier:block/cooking_pot"
+    }
+  }
+}

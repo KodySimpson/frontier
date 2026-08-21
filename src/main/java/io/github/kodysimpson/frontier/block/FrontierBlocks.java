@@ -38,6 +38,16 @@ public final class FrontierBlocks {
 					.sound(SoundType.STONE)
 	);
 
+	public static final Block COOKING_POT = register(
+			FrontierBlockItemIds.COOKING_POT,
+			CookingPotBlock::new,
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.METAL)
+					.strength(2.0F, 3.0F)
+					.sound(SoundType.METAL)
+					.noOcclusion()
+	);
+
 	private static Block register(
 			BlockItemId id,
 			Function<BlockBehaviour.Properties, Block> blockFactory,
@@ -66,6 +76,8 @@ public final class FrontierBlocks {
 		Frontier.LOGGER.info("Registered block item {}.", BuiltInRegistries.ITEM.getKey(TRAIL_MARKER.asItem()));
 		Frontier.LOGGER.info("Registered block {}.", BuiltInRegistries.BLOCK.getKey(ROCK_SALT_ORE));
 		Frontier.LOGGER.info("Registered block item {}.", BuiltInRegistries.ITEM.getKey(ROCK_SALT_ORE.asItem()));
+		Frontier.LOGGER.info("Registered block {}.", BuiltInRegistries.BLOCK.getKey(COOKING_POT));
+		Frontier.LOGGER.info("Registered block item {}.", BuiltInRegistries.ITEM.getKey(COOKING_POT.asItem()));
 	}
 
 	private FrontierBlocks() {

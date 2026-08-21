@@ -10,6 +10,7 @@ import net.minecraft.resources.Identifier;
 public final class FrontierBlockItemIds {
 	public static final BlockItemId TRAIL_MARKER = create("trail_marker");
 	public static final BlockItemId ROCK_SALT_ORE = create("rock_salt_ore");
+	public static final BlockItemId COOKING_POT = create("cooking_pot");
 
 	private static BlockItemId create(String path) {
 		Identifier id = Frontier.id(path);

@@ -33,6 +33,11 @@ public final class FrontierBlockTagProvider extends FabricTagsProvider.BlockTags
 				Blocks.FERN.builtInRegistryHolder().key(),
 				Blocks.LARGE_FERN.builtInRegistryHolder().key()
 		);
+		builder(FrontierBlockTags.COOKING_POT_HEAT_SOURCES).add(
+				Blocks.CAMPFIRE.builtInRegistryHolder().key(),
+				Blocks.SOUL_CAMPFIRE.builtInRegistryHolder().key(),
+				Blocks.MAGMA_BLOCK.builtInRegistryHolder().key()
+		);
 		builder(BlockTags.MINEABLE_WITH_PICKAXE).add(FrontierBlockItemIds.ROCK_SALT_ORE);
 	}
 }

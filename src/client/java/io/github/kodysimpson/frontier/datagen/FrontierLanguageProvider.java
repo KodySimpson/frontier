@@ -28,6 +28,8 @@ public final class FrontierLanguageProvider extends FabricLanguageProvider {
 	) {
 		translations.add(FrontierBlocks.ROCK_SALT_ORE, "Rock Salt Ore");
 		translations.add(FrontierBlocks.TRAIL_MARKER, "Trail Marker");
+		translations.add(FrontierBlocks.COOKING_POT, "Cooking Pot");
+		translations.add("container.frontier.cooking_pot", "Cooking Pot");
 
 		translations.add(FrontierItems.BANDAGE, "Bandage");
 		translations.add(FrontierItems.CANTEEN, "Canteen");

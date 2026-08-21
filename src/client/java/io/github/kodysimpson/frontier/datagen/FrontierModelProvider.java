@@ -2,6 +2,7 @@ package io.github.kodysimpson.frontier.datagen;
 
 import java.util.Optional;
 
+import io.github.kodysimpson.frontier.block.CookingPotBlock;
 import io.github.kodysimpson.frontier.block.FrontierBlocks;
 import io.github.kodysimpson.frontier.item.FrontierItems;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
@@ -37,6 +38,18 @@ public final class FrontierModelProvider extends FabricModelProvider {
 				).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING)
 		);
 		registerBlockItemModel(blockModels, FrontierBlocks.TRAIL_MARKER);
+
+		Identifier cookingPotModel = ModelLocationUtils.getModelLocation(FrontierBlocks.COOKING_POT);
+		blockModels.blockStateOutput.accept(
+				MultiVariantGenerator.dispatch(FrontierBlocks.COOKING_POT).with(
+						BlockModelGenerators.createBooleanModelDispatch(
+								CookingPotBlock.ACTIVE,
+								BlockModelGenerators.plainVariant(cookingPotModel),
+								BlockModelGenerators.plainVariant(cookingPotModel)
+						)
+				)
+		);
+		registerBlockItemModel(blockModels, FrontierBlocks.COOKING_POT);
 	}
 
 	@Override

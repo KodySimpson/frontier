@@ -1,6 +1,7 @@
 package io.github.kodysimpson.frontier;
 
 import io.github.kodysimpson.frontier.block.FrontierBlocks;
+import io.github.kodysimpson.frontier.block.entity.FrontierBlockEntities;
 import io.github.kodysimpson.frontier.command.FrontierCommands;
 import io.github.kodysimpson.frontier.component.FrontierDataComponents;
 import io.github.kodysimpson.frontier.item.FrontierCreativeTabs;
@@ -33,6 +34,7 @@ public final class Frontier implements ModInitializer {
 		FrontierItems.initialize();
 		FrontierNetworking.initialize();
 		FrontierBlocks.initialize();
+		FrontierBlockEntities.initialize();
 		FrontierWorldGeneration.initialize();
 		FrontierCreativeTabs.initialize();
 		FrontierCommands.initialize();
