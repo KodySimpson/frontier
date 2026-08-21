@@ -39,6 +39,9 @@ public final class FlintKnifeItem extends Item {
 		}
 
 		Block.popResource(level, pos, new ItemStack(FrontierItems.PLANT_FIBER));
+		if (state.is(FrontierBlockTags.WILD_HERB_SOURCES)) {
+			Block.popResource(level, pos, new ItemStack(FrontierItems.WILD_HERBS));
+		}
 		context.getItemInHand().hurtAndBreak(1, player, context.getHand().asEquipmentSlot());
 
 		return InteractionResult.SUCCESS_SERVER;

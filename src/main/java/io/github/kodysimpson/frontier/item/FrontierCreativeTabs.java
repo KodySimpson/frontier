@@ -25,7 +25,12 @@ public final class FrontierCreativeTabs {
 			.displayItems((parameters, output) -> {
 				output.accept(FrontierItems.FLINT_KNIFE);
 				output.accept(FrontierItems.PLANT_FIBER);
+				output.accept(FrontierItems.ROPE);
+				output.accept(FrontierItems.WILD_HERBS);
+				output.accept(FrontierItems.ROCK_SALT);
+				output.accept(FrontierItems.BANDAGE);
 				output.accept(FrontierBlocks.TRAIL_MARKER.asItem());
+				output.accept(FrontierBlocks.ROCK_SALT_ORE.asItem());
 			})
 			.build();
 

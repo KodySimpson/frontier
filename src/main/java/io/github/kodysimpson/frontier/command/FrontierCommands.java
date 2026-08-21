@@ -4,6 +4,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import io.github.kodysimpson.frontier.block.FrontierBlocks;
 import io.github.kodysimpson.frontier.item.FrontierItems;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
@@ -18,7 +19,12 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class FrontierCommands {
 	private static final int DEFAULT_FIBER_AMOUNT = 1;
-	private static final int KIT_FIBER_AMOUNT = 8;
+	private static final int KIT_FIBER_AMOUNT = 16;
+	private static final int KIT_ROPE_AMOUNT = 4;
+	private static final int KIT_HERBS_AMOUNT = 4;
+	private static final int KIT_SALT_AMOUNT = 4;
+	private static final int KIT_BANDAGE_AMOUNT = 2;
+	private static final int KIT_MARKER_AMOUNT = 8;
 	private static final int MAX_FIBER_AMOUNT = 64;
 
 	public static void initialize() {
@@ -57,9 +63,14 @@ public final class FrontierCommands {
 
 		giveOrDrop(player, new ItemStack(FrontierItems.FLINT_KNIFE));
 		giveOrDrop(player, new ItemStack(FrontierItems.PLANT_FIBER, KIT_FIBER_AMOUNT));
+		giveOrDrop(player, new ItemStack(FrontierItems.ROPE, KIT_ROPE_AMOUNT));
+		giveOrDrop(player, new ItemStack(FrontierItems.WILD_HERBS, KIT_HERBS_AMOUNT));
+		giveOrDrop(player, new ItemStack(FrontierItems.ROCK_SALT, KIT_SALT_AMOUNT));
+		giveOrDrop(player, new ItemStack(FrontierItems.BANDAGE, KIT_BANDAGE_AMOUNT));
+		giveOrDrop(player, new ItemStack(FrontierBlocks.TRAIL_MARKER.asItem(), KIT_MARKER_AMOUNT));
 
 		source.sendSuccess(
-				() -> Component.translatable("command.frontier.survival.kit.success", KIT_FIBER_AMOUNT),
+				() -> Component.translatable("command.frontier.survival.kit.success"),
 				true
 		);
 		return Command.SINGLE_SUCCESS;

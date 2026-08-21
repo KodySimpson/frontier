@@ -28,6 +28,16 @@ public final class FrontierBlocks {
 					.noOcclusion()
 	);
 
+	public static final Block ROCK_SALT_ORE = register(
+			FrontierBlockItemIds.ROCK_SALT_ORE,
+			Block::new,
+			BlockBehaviour.Properties.of()
+					.mapColor(MapColor.STONE)
+					.requiresCorrectToolForDrops()
+					.strength(3.0F, 3.0F)
+					.sound(SoundType.STONE)
+	);
+
 	private static Block register(
 			BlockItemId id,
 			Function<BlockBehaviour.Properties, Block> blockFactory,
@@ -54,6 +64,8 @@ public final class FrontierBlocks {
 	public static void initialize() {
 		Frontier.LOGGER.info("Registered block {}.", BuiltInRegistries.BLOCK.getKey(TRAIL_MARKER));
 		Frontier.LOGGER.info("Registered block item {}.", BuiltInRegistries.ITEM.getKey(TRAIL_MARKER.asItem()));
+		Frontier.LOGGER.info("Registered block {}.", BuiltInRegistries.BLOCK.getKey(ROCK_SALT_ORE));
+		Frontier.LOGGER.info("Registered block item {}.", BuiltInRegistries.ITEM.getKey(ROCK_SALT_ORE.asItem()));
 	}
 
 	private FrontierBlocks() {

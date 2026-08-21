@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "frontier:plant_fiber",
+    "frontier:plant_fiber",
+    "frontier:plant_fiber"
+  ],
+  "result": {
+    "id": "frontier:rope"
+  }
+}

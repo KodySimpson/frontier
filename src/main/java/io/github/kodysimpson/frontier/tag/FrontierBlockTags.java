@@ -13,6 +13,10 @@ public final class FrontierBlockTags {
 			Registries.BLOCK,
 			Frontier.id("plant_fiber_sources")
 	);
+	public static final TagKey<Block> WILD_HERB_SOURCES = TagKey.create(
+			Registries.BLOCK,
+			Frontier.id("wild_herb_sources")
+	);
 
 	private FrontierBlockTags() {
 	}

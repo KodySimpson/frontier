@@ -1,0 +1,32 @@
+{
+  "parent": "frontier:fieldcraft/root",
+  "criteria": {
+    "has_plant_fiber": {
+      "conditions": {
+        "items": [
+          {
+            "items": "frontier:plant_fiber"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.frontier.fieldcraft.gather_plant_fiber.description"
+    },
+    "icon": {
+      "id": "frontier:plant_fiber"
+    },
+    "title": {
+      "translate": "advancement.frontier.fieldcraft.gather_plant_fiber.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_plant_fiber"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

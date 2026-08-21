@@ -4,6 +4,7 @@ import io.github.kodysimpson.frontier.block.FrontierBlocks;
 import io.github.kodysimpson.frontier.command.FrontierCommands;
 import io.github.kodysimpson.frontier.item.FrontierCreativeTabs;
 import io.github.kodysimpson.frontier.item.FrontierItems;
+import io.github.kodysimpson.frontier.worldgen.FrontierWorldGeneration;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -25,6 +26,7 @@ public final class Frontier implements ModInitializer {
 
 		FrontierItems.initialize();
 		FrontierBlocks.initialize();
+		FrontierWorldGeneration.initialize();
 		FrontierCreativeTabs.initialize();
 		FrontierCommands.initialize();
 

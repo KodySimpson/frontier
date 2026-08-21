@@ -4,14 +4,25 @@ import java.util.function.Function;
 
 import io.github.kodysimpson.frontier.Frontier;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 
 /**
  * Item instances registered by Frontier.
  */
 public final class FrontierItems {
+	private static final Consumable BANDAGE_CONSUMABLE = Consumables.defaultFood()
+			.consumeSeconds(1.6F)
+			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0)))
+			.build();
+
 	public static final Item FLINT_KNIFE = register(
 			FrontierItemKeys.FLINT_KNIFE,
 			FlintKnifeItem::new,
@@ -22,6 +33,32 @@ public final class FrontierItems {
 			FrontierItemKeys.PLANT_FIBER,
 			Item::new,
 			new Item.Properties()
+	);
+
+	public static final Item ROPE = register(
+			FrontierItemKeys.ROPE,
+			Item::new,
+			new Item.Properties()
+	);
+
+	public static final Item WILD_HERBS = register(
+			FrontierItemKeys.WILD_HERBS,
+			Item::new,
+			new Item.Properties()
+	);
+
+	public static final Item ROCK_SALT = register(
+			FrontierItemKeys.ROCK_SALT,
+			Item::new,
+			new Item.Properties()
+	);
+
+	public static final Item BANDAGE = register(
+			FrontierItemKeys.BANDAGE,
+			BandageItem::new,
+			new Item.Properties()
+					.stacksTo(16)
+					.component(DataComponents.CONSUMABLE, BANDAGE_CONSUMABLE)
 	);
 
 	private static Item register(
@@ -39,6 +76,10 @@ public final class FrontierItems {
 	public static void initialize() {
 		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(FLINT_KNIFE));
 		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(PLANT_FIBER));
+		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(ROPE));
+		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(WILD_HERBS));
+		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(ROCK_SALT));
+		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(BANDAGE));
 	}
 
 	private FrontierItems() {
