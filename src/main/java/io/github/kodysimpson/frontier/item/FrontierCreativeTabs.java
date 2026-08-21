@@ -1,6 +1,7 @@
 package io.github.kodysimpson.frontier.item;
 
 import io.github.kodysimpson.frontier.Frontier;
+import io.github.kodysimpson.frontier.block.FrontierBlocks;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -24,6 +25,7 @@ public final class FrontierCreativeTabs {
 			.displayItems((parameters, output) -> {
 				output.accept(FrontierItems.FLINT_KNIFE);
 				output.accept(FrontierItems.PLANT_FIBER);
+				output.accept(FrontierBlocks.TRAIL_MARKER.asItem());
 			})
 			.build();
 
