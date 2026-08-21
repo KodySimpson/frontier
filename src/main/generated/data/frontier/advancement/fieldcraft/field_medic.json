@@ -1,0 +1,32 @@
+{
+  "parent": "frontier:fieldcraft/salt_of_the_earth",
+  "criteria": {
+    "has_bandage": {
+      "conditions": {
+        "items": [
+          {
+            "items": "frontier:bandage"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.frontier.fieldcraft.field_medic.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "frontier:bandage"
+    },
+    "title": {
+      "translate": "advancement.frontier.fieldcraft.field_medic.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_bandage"
+    ]
+  ]
+}

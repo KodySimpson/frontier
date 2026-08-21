@@ -1,0 +1,31 @@
+{
+  "parent": "frontier:fieldcraft/gather_plant_fiber",
+  "criteria": {
+    "has_rock_salt": {
+      "conditions": {
+        "items": [
+          {
+            "items": "frontier:rock_salt"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.frontier.fieldcraft.salt_of_the_earth.description"
+    },
+    "icon": {
+      "id": "frontier:rock_salt"
+    },
+    "title": {
+      "translate": "advancement.frontier.fieldcraft.salt_of_the_earth.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_rock_salt"
+    ]
+  ]
+}

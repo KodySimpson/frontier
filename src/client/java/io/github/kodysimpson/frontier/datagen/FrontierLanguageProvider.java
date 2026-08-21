@@ -1,0 +1,75 @@
+package io.github.kodysimpson.frontier.datagen;
+
+import java.util.concurrent.CompletableFuture;
+
+import io.github.kodysimpson.frontier.block.FrontierBlocks;
+import io.github.kodysimpson.frontier.item.FrontierCreativeTabs;
+import io.github.kodysimpson.frontier.item.FrontierItems;
+import io.github.kodysimpson.frontier.tag.FrontierItemTags;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
+import net.minecraft.core.HolderLookup;
+
+/**
+ * Generates Frontier's English translations.
+ */
+public final class FrontierLanguageProvider extends FabricLanguageProvider {
+	public FrontierLanguageProvider(
+			FabricPackOutput output,
+			CompletableFuture<HolderLookup.Provider> registryLookup
+	) {
+		super(output, registryLookup);
+	}
+
+	@Override
+	public void generateTranslations(
+			HolderLookup.Provider registryLookup,
+			TranslationBuilder translations
+	) {
+		translations.add(FrontierBlocks.ROCK_SALT_ORE, "Rock Salt Ore");
+		translations.add(FrontierBlocks.TRAIL_MARKER, "Trail Marker");
+
+		translations.add(FrontierItems.BANDAGE, "Bandage");
+		translations.add(FrontierItems.FLINT_KNIFE, "Flint Knife");
+		translations.add(FrontierItems.PLANT_FIBER, "Plant Fiber");
+		translations.add(FrontierItems.ROCK_SALT, "Rock Salt");
+		translations.add(FrontierItems.ROPE, "Rope");
+		translations.add(FrontierItems.WILD_HERBS, "Wild Herbs");
+
+		translations.add(FrontierCreativeTabs.FRONTIER_KEY, "Frontier");
+		translations.add(FrontierItemTags.KNIFE_BLADE_MATERIALS, "Knife Blade Materials");
+
+		translations.add("command.frontier.survival.fiber.success", "Received %s Plant Fiber.");
+		translations.add(
+				"command.frontier.survival.kit.success",
+				"Received the Fieldcraft kit: 1 Flint Knife, 16 Plant Fiber, 4 Rope, 4 Wild Herbs, 4 Rock Salt, 2 Bandages, and 8 Trail Markers."
+		);
+		translations.add("command.frontier.survival.status", "Frontier survival tools are ready.");
+
+		translations.add("advancement.frontier.fieldcraft.root.title", "Fieldcraft");
+		translations.add(
+				"advancement.frontier.fieldcraft.root.description",
+				"Turn natural materials into practical survival supplies."
+		);
+		translations.add("advancement.frontier.fieldcraft.gather_plant_fiber.title", "Gather Plant Fiber");
+		translations.add(
+				"advancement.frontier.fieldcraft.gather_plant_fiber.description",
+				"Cut a fiber source with a Flint Knife."
+		);
+		translations.add("advancement.frontier.fieldcraft.mark_the_way.title", "Mark the Way");
+		translations.add(
+				"advancement.frontier.fieldcraft.mark_the_way.description",
+				"Craft a Trail Marker to guide the journey home."
+		);
+		translations.add("advancement.frontier.fieldcraft.salt_of_the_earth.title", "Salt of the Earth");
+		translations.add(
+				"advancement.frontier.fieldcraft.salt_of_the_earth.description",
+				"Mine Rock Salt from beneath the Overworld."
+		);
+		translations.add("advancement.frontier.fieldcraft.field_medic.title", "Field Medic");
+		translations.add(
+				"advancement.frontier.fieldcraft.field_medic.description",
+				"Craft a Bandage for emergencies on the trail."
+		);
+	}
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "frontier:rope",
+    "frontier:wild_herbs",
+    "frontier:rock_salt"
+  ],
+  "result": {
+    "id": "frontier:bandage"
+  }
+}

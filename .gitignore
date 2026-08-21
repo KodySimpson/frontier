@@ -35,3 +35,6 @@ hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
+
+# Data generation cache (generated resources themselves are tracked)
+src/main/generated/.cache/
