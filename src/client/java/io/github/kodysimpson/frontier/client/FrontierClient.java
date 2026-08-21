@@ -11,5 +11,6 @@ public final class FrontierClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		Frontier.LOGGER.info("Frontier client is initializing.");
 		FrontierKeyMappings.initialize();
+		FrontierSurvivalHud.initialize();
 	}
 }
