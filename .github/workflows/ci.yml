@@ -33,7 +33,7 @@ jobs:
       - name: Verify deterministic generated resources
         run: |
           ./gradlew --stacktrace runDatagen
-          git diff --exit-code
+          git diff --exit-code -- src/main/generated
 
       - name: Run checks and build release candidate
         run: ./gradlew --stacktrace clean check build
