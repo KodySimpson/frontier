@@ -5,6 +5,7 @@ import java.util.function.Function;
 import io.github.kodysimpson.frontier.Frontier;
 import io.github.kodysimpson.frontier.component.CanteenContents;
 import io.github.kodysimpson.frontier.component.FrontierDataComponents;
+import io.github.kodysimpson.frontier.entity.FrontierEntities;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -13,6 +14,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
@@ -95,6 +97,12 @@ public final class FrontierItems {
 					.usingConvertsTo(Items.BOWL)
 	);
 
+	public static final Item BOAR_SPAWN_EGG = register(
+			FrontierItemKeys.BOAR_SPAWN_EGG,
+			SpawnEggItem::new,
+			new Item.Properties().spawnEgg(FrontierEntities.BOAR)
+	);
+
 	private static Item register(
 			ResourceKey<Item> itemKey,
 			Function<Item.Properties, Item> itemFactory,
@@ -117,6 +125,7 @@ public final class FrontierItems {
 		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(CANTEEN));
 		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(HERBAL_TEA));
 		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(HERB_STEW));
+		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(BOAR_SPAWN_EGG));
 	}
 
 	private FrontierItems() {

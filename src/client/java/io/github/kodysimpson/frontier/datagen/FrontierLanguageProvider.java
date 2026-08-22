@@ -3,6 +3,7 @@ package io.github.kodysimpson.frontier.datagen;
 import java.util.concurrent.CompletableFuture;
 
 import io.github.kodysimpson.frontier.block.FrontierBlocks;
+import io.github.kodysimpson.frontier.entity.FrontierEntities;
 import io.github.kodysimpson.frontier.item.FrontierCreativeTabs;
 import io.github.kodysimpson.frontier.item.FrontierItems;
 import io.github.kodysimpson.frontier.tag.FrontierItemTags;
@@ -40,6 +41,8 @@ public final class FrontierLanguageProvider extends FabricLanguageProvider {
 		translations.add(FrontierItems.ROCK_SALT, "Rock Salt");
 		translations.add(FrontierItems.ROPE, "Rope");
 		translations.add(FrontierItems.WILD_HERBS, "Wild Herbs");
+		translations.add(FrontierItems.BOAR_SPAWN_EGG, "Boar Spawn Egg");
+		translations.add(FrontierEntities.BOAR, "Boar");
 
 		translations.add(FrontierCreativeTabs.FRONTIER_KEY, "Frontier");
 		translations.add(FrontierItemTags.KNIFE_BLADE_MATERIALS, "Knife Blade Materials");
