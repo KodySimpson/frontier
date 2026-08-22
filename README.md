@@ -28,12 +28,31 @@ Frontier is a Fabric survival-expansion mod for Minecraft Java 26.2. It is the f
 
 The distributable is the shortest JAR name in `build/libs/`. The `-sources` and `-gametest` JARs are development artifacts, not the player mod.
 
+## First steps
+
+1. Craft a Flint Knife with flint above a stick, then use it to clear grass and ferns for Plant Fiber and Wild Herbs.
+2. Combine three Plant Fiber into Rope. Rope unlocks the Canteen, Trail Marker, and other early Fieldcraft recipes.
+3. Fill a Canteen from a source-water block and press `V` to Quick Drink when hydration falls. Sprinting and jumping consume stamina, while resting with hydration remaining restores it.
+4. Place a Cooking Pot above a lit campfire or soul campfire, or above a magma block. Transfer water with a Canteen or water bucket, then use its four slots to cook drinks and stews.
+5. Follow the Fieldcraft advancements toward Rock Salt, bandages, trail marking, and hunting Boars in forests and taigas.
+
 ## Controls and commands
 
 - **Quick Drink** defaults to `V` and drinks one serving from a Canteen in either hand or the hotbar.
 - `/survival` shows the command overview.
 - `/survival stats` reports your current hydration and stamina.
 - Moderator-only subcommands provide the Fieldcraft kit, materials, Canteen setup, stat controls, and needs reset used throughout the course.
+
+## Known limitations
+
+- Version 1.0.0 targets Minecraft Java 26.2 and its pinned Fabric toolchain; older or newer Minecraft versions are not supported by this release candidate.
+- Cooking Pot recipes are custom workstation recipes and intentionally do not appear in the vanilla recipe book.
+- Frontier currently ships only the `en_us` localization.
+- Automated local and GitHub Actions gates pass, but the course author's final manual visual and gameplay acceptance is still pending before tagging or publishing the release.
+
+## Feedback and source
+
+Report reproducible problems through [GitHub Issues](https://github.com/KodySimpson/frontier/issues), including the Minecraft, Fabric Loader, and Fabric API versions plus relevant logs. The complete course project is available in the [Frontier source repository](https://github.com/KodySimpson/frontier).
 
 ## Build and test
 
