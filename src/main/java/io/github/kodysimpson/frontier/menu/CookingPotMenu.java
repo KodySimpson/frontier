@@ -20,7 +20,8 @@ public final class CookingPotMenu extends AbstractContainerMenu {
 	public static final int DATA_COOK_TIME = 1;
 	public static final int DATA_WATER_UNITS = 2;
 	public static final int DATA_WATER_PURIFIED = 3;
-	public static final int DATA_COUNT = 4;
+	public static final int DATA_PURIFICATION_PROGRESS = 4;
+	public static final int DATA_COUNT = 5;
 
 	private static final int MAIN_AND_ADDITION_START = 0;
 	private static final int MAIN_AND_ADDITION_END = 2;
@@ -153,5 +154,21 @@ public final class CookingPotMenu extends AbstractContainerMenu {
 
 	public boolean waterPurified() {
 		return waterUnits() > 0 && data.get(DATA_WATER_PURIFIED) != 0;
+	}
+
+	public float purificationProgress() {
+		return Math.clamp(
+				(float)data.get(DATA_PURIFICATION_PROGRESS) / CookingPotBlockEntity.PURIFICATION_TIME,
+				0.0F,
+				1.0F
+		);
+	}
+
+	public int purificationPercent() {
+		return Math.clamp(
+				(int)(purificationProgress() * 100.0F),
+				0,
+				100
+		);
 	}
 }

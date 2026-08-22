@@ -15,7 +15,8 @@ import net.minecraft.world.level.gameevent.GameEvent;
  * The single server-authoritative path for every way a player can drink from a Canteen.
  */
 public final class SurvivalActions {
-	private static final int DRINK_HYDRATION = 5;
+	private static final int UNTREATED_DRINK_HYDRATION = 5;
+	private static final int PURIFIED_DRINK_HYDRATION = 6;
 	private static final int DRINK_COOLDOWN_TICKS = 20;
 
 	public static boolean tryQuickDrink(ServerPlayer player) {
@@ -47,24 +48,47 @@ public final class SurvivalActions {
 			return false;
 		}
 
-		int hydrationBefore = SurvivalData.getHydration(player);
 		CanteenContents contents = getContents(canteen);
 		canteen.set(
 				FrontierDataComponents.CANTEEN_CONTENTS,
 				new CanteenContents(contents.servings() - 1, contents.purified())
 		);
 
-		int hydrationAfter = SurvivalData.addHydration(player, DRINK_HYDRATION);
+		NeedsRestoration restoration = restoreNeeds(
+				player,
+				contents.purified() ? PURIFIED_DRINK_HYDRATION : UNTREATED_DRINK_HYDRATION,
+				0
+		);
 		player.getCooldowns().addCooldown(canteen, DRINK_COOLDOWN_TICKS);
 		player.playSound(SoundEvents.GENERIC_DRINK.value(), 0.5F, 1.0F);
 		player.gameEvent(GameEvent.DRINK);
 		player.awardStat(Stats.ITEM_USED.get(canteen.getItem()));
 		player.sendOverlayMessage(Component.translatable(
 				"action.frontier.canteen.drink.success",
-				hydrationAfter - hydrationBefore,
-				hydrationAfter
+				restoration.hydrationRestored(),
+				restoration.hydrationAfter()
 		));
 		return true;
+	}
+
+	/**
+	 * Applies every Camp Cooking needs reward through the existing clamped server data boundary.
+	 */
+	public static NeedsRestoration restoreNeeds(
+			ServerPlayer player,
+			int hydrationRestoration,
+			int staminaRestoration
+	) {
+		int hydrationBefore = SurvivalData.getHydration(player);
+		int staminaBefore = SurvivalData.getStamina(player);
+		int hydrationAfter = SurvivalData.addHydration(player, Math.max(0, hydrationRestoration));
+		int staminaAfter = SurvivalData.addStamina(player, Math.max(0, staminaRestoration));
+		return new NeedsRestoration(
+				hydrationAfter - hydrationBefore,
+				staminaAfter - staminaBefore,
+				hydrationAfter,
+				staminaAfter
+		);
 	}
 
 	private static boolean validateDrink(ServerPlayer player, ItemStack canteen) {
@@ -149,6 +173,14 @@ public final class SurvivalActions {
 	}
 
 	private record CanteenSearch(ItemStack canteen, boolean foundCanteen) {
+	}
+
+	public record NeedsRestoration(
+			int hydrationRestored,
+			int staminaRestored,
+			int hydrationAfter,
+			int staminaAfter
+	) {
 	}
 
 	private SurvivalActions() {

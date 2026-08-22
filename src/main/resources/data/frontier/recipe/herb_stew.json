@@ -1,0 +1,11 @@
+{
+  "type": "frontier:cooking_pot",
+  "ingredient": "frontier:wild_herbs",
+  "addition": "frontier:rock_salt",
+  "container": "minecraft:bowl",
+  "water": 2,
+  "result": {
+    "id": "frontier:herb_stew"
+  },
+  "cooking_time": 300
+}

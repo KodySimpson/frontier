@@ -3,6 +3,10 @@ package io.github.kodysimpson.frontier.block;
 import com.mojang.serialization.MapCodec;
 import io.github.kodysimpson.frontier.block.entity.CookingPotBlockEntity;
 import io.github.kodysimpson.frontier.block.entity.FrontierBlockEntities;
+import io.github.kodysimpson.frontier.component.CanteenContents;
+import io.github.kodysimpson.frontier.component.FrontierDataComponents;
+import io.github.kodysimpson.frontier.item.FrontierItems;
+import net.minecraft.core.Holder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -87,6 +91,10 @@ public final class CookingPotBlock extends BaseEntityBlock {
 			InteractionHand hand,
 			BlockHitResult hitResult
 	) {
+		if (stack.is(FrontierItems.CANTEEN)) {
+			return useCanteenOn(level, pos, player, stack);
+		}
+
 		if (!stack.is(Items.WATER_BUCKET)) {
 			return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
 		}
@@ -116,6 +124,95 @@ public final class CookingPotBlock extends BaseEntityBlock {
 		level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
 		level.gameEvent(null, GameEvent.FLUID_PLACE, pos);
 		return InteractionResult.SUCCESS;
+	}
+
+	private InteractionResult useCanteenOn(
+			Level level,
+			BlockPos pos,
+			Player player,
+			ItemStack canteen
+	) {
+		if (!(level instanceof ServerLevel serverLevel)) {
+			return InteractionResult.CONSUME;
+		}
+		if (!player.mayBuild()
+				|| !(serverLevel.getBlockEntity(pos) instanceof CookingPotBlockEntity cookingPot)) {
+			return InteractionResult.CONSUME;
+		}
+
+		CanteenContents contents = canteen.getOrDefault(
+				FrontierDataComponents.CANTEEN_CONTENTS,
+				CanteenContents.EMPTY
+		);
+		if (contents.servings() > 0) {
+			int moved = Math.min(
+					contents.servings(),
+					CookingPotBlockEntity.MAX_WATER - cookingPot.getWaterUnits()
+			);
+			if (moved == 0) {
+				player.sendOverlayMessage(Component.translatable(
+						"action.frontier.cooking_pot.canteen.pot_full"
+				));
+				return InteractionResult.CONSUME;
+			}
+
+			CanteenContents remaining = new CanteenContents(
+					contents.servings() - moved,
+					contents.purified()
+			);
+			cookingPot.addWater(moved, contents.purified());
+			canteen.set(FrontierDataComponents.CANTEEN_CONTENTS, remaining);
+			completeCanteenTransfer(
+					serverLevel,
+					pos,
+					player,
+					canteen,
+					SoundEvents.BOTTLE_EMPTY,
+					GameEvent.FLUID_PLACE,
+					"action.frontier.cooking_pot.canteen.into",
+					moved
+			);
+			return InteractionResult.SUCCESS_SERVER;
+		}
+
+		int moved = Math.min(CanteenContents.MAX_SERVINGS, cookingPot.getWaterUnits());
+		if (moved == 0) {
+			player.sendOverlayMessage(Component.translatable(
+					"action.frontier.cooking_pot.canteen.pot_empty"
+			));
+			return InteractionResult.CONSUME;
+		}
+
+		CanteenContents filled = new CanteenContents(moved, cookingPot.isWaterPurified());
+		cookingPot.removeWater(moved);
+		canteen.set(FrontierDataComponents.CANTEEN_CONTENTS, filled);
+		completeCanteenTransfer(
+				serverLevel,
+				pos,
+				player,
+				canteen,
+				SoundEvents.BOTTLE_FILL,
+				GameEvent.FLUID_PICKUP,
+				"action.frontier.cooking_pot.canteen.out",
+				moved
+		);
+		return InteractionResult.SUCCESS_SERVER;
+	}
+
+	private static void completeCanteenTransfer(
+			ServerLevel level,
+			BlockPos pos,
+			Player player,
+			ItemStack canteen,
+			net.minecraft.sounds.SoundEvent sound,
+			Holder<GameEvent> gameEvent,
+			String messageKey,
+			int moved
+	) {
+		level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0F, 1.0F);
+		level.gameEvent(player, gameEvent, pos);
+		player.awardStat(Stats.ITEM_USED.get(canteen.getItem()));
+		player.sendOverlayMessage(Component.translatable(messageKey, moved));
 	}
 
 	@Override

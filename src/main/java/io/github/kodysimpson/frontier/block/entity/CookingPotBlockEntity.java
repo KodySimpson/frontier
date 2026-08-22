@@ -10,9 +10,12 @@ import io.github.kodysimpson.frontier.recipe.FrontierRecipes;
 import io.github.kodysimpson.frontier.tag.FrontierBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.player.Inventory;
@@ -35,7 +38,7 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>Minecraft 26.2 automatically spills {@link net.minecraft.world.Container} contents from
  * {@code BlockEntity.preRemoveSideEffects}; a manual block-removal drop hook would duplicate them.
- * The rich fields remain server-owned and persistent. Part 16's menu exposes four bounded
+ * The rich fields remain server-owned and persistent. The menu exposes five bounded
  * {@link ContainerData} values to its client replica instead of adding a block-entity packet.</p>
  */
 public final class CookingPotBlockEntity extends BaseContainerBlockEntity {
@@ -46,19 +49,23 @@ public final class CookingPotBlockEntity extends BaseContainerBlockEntity {
 	public static final int SLOT_COUNT = 4;
 	public static final int MAX_WATER = 4;
 	public static final int DEFAULT_COOK_TIME = 200;
+	public static final int PURIFICATION_TIME = 200;
 
+	private static final int PARTICLE_INTERVAL = 10;
 	private static final Component DEFAULT_NAME = Component.translatable("container.frontier.cooking_pot");
 	private static final String WATER_UNITS_KEY = "water_units";
 	private static final String WATER_PURIFIED_KEY = "water_purified";
 	private static final String COOK_PROGRESS_KEY = "cook_progress";
 	private static final String COOK_TIME_KEY = "cook_time";
 	private static final String ACTIVE_RECIPE_KEY = "active_recipe";
+	private static final String PURIFICATION_PROGRESS_KEY = "purification_progress";
 
 	private NonNullList<ItemStack> items = NonNullList.withSize(SLOT_COUNT, ItemStack.EMPTY);
 	private int waterUnits;
 	private boolean waterPurified;
 	private int cookProgress;
 	private int cookTime = DEFAULT_COOK_TIME;
+	private int purificationProgress;
 	private @Nullable ResourceKey<Recipe<?>> activeRecipe;
 	private final RecipeManager.CachedCheck<CookingPotRecipeInput, CookingPotRecipe> recipeCheck =
 			RecipeManager.createCheck(FrontierRecipes.COOKING_POT_TYPE);
@@ -70,6 +77,7 @@ public final class CookingPotBlockEntity extends BaseContainerBlockEntity {
 				case CookingPotMenu.DATA_COOK_TIME -> cookTime;
 				case CookingPotMenu.DATA_WATER_UNITS -> waterUnits;
 				case CookingPotMenu.DATA_WATER_PURIFIED -> waterPurified ? 1 : 0;
+				case CookingPotMenu.DATA_PURIFICATION_PROGRESS -> purificationProgress;
 				default -> 0;
 			};
 		}
@@ -81,6 +89,8 @@ public final class CookingPotBlockEntity extends BaseContainerBlockEntity {
 				case CookingPotMenu.DATA_COOK_TIME -> cookTime = sanitizeCookTime(value);
 				case CookingPotMenu.DATA_WATER_UNITS -> waterUnits = Mth.clamp(value, 0, MAX_WATER);
 				case CookingPotMenu.DATA_WATER_PURIFIED -> waterPurified = waterUnits > 0 && value != 0;
+				case CookingPotMenu.DATA_PURIFICATION_PROGRESS ->
+						purificationProgress = Mth.clamp(value, 0, PURIFICATION_TIME);
 				default -> {
 				}
 			}
@@ -166,6 +176,10 @@ public final class CookingPotBlockEntity extends BaseContainerBlockEntity {
 		return cookTime;
 	}
 
+	public int getPurificationProgress() {
+		return purificationProgress;
+	}
+
 	public void setWater(int units, boolean purified) {
 		int boundedUnits = Mth.clamp(units, 0, MAX_WATER);
 		boolean canonicalPurity = boundedUnits > 0 && purified;
@@ -175,8 +189,49 @@ public final class CookingPotBlockEntity extends BaseContainerBlockEntity {
 
 		waterUnits = boundedUnits;
 		waterPurified = canonicalPurity;
+		purificationProgress = 0;
 		resetCooking();
 		setChanged();
+	}
+
+	/**
+	 * Moves as much water as possible into the reservoir and applies the frozen mixing rule.
+	 */
+	public int addWater(int requestedUnits, boolean incomingPurified) {
+		int moved = Math.min(Math.max(0, requestedUnits), MAX_WATER - waterUnits);
+		if (moved == 0) {
+			return 0;
+		}
+
+		boolean wasEmpty = waterUnits == 0;
+		waterPurified = wasEmpty ? incomingPurified : waterPurified && incomingPurified;
+		waterUnits += moved;
+		if (!incomingPurified || waterPurified) {
+			purificationProgress = 0;
+		}
+		resetCooking();
+		setChanged();
+		return moved;
+	}
+
+	/**
+	 * Removes a bounded portion while preserving the current purity of both portions.
+	 */
+	public WaterPortion removeWater(int requestedUnits) {
+		int moved = Math.min(Math.max(0, requestedUnits), waterUnits);
+		if (moved == 0) {
+			return WaterPortion.EMPTY;
+		}
+
+		boolean movedPurified = waterPurified;
+		waterUnits -= moved;
+		if (waterUnits == 0) {
+			waterPurified = false;
+			purificationProgress = 0;
+		}
+		resetCooking();
+		setChanged();
+		return new WaterPortion(moved, movedPurified);
 	}
 
 	public void setCookProgress(int progress) {
@@ -218,48 +273,102 @@ public final class CookingPotBlockEntity extends BaseContainerBlockEntity {
 			level.setBlock(pos, state.setValue(CookingPotBlock.ACTIVE, active), Block.UPDATE_ALL);
 		}
 
-		CookingPotRecipeInput input = cookingPot.recipeInput();
-		RecipeHolder<CookingPotRecipe> recipe = cookingPot.recipeCheck
-				.getRecipeFor(input, serverLevel)
+		cookingPot.tickCooking(serverLevel, active);
+		cookingPot.tickPurification(active);
+		if (active
+				&& serverLevel.getGameTime() % PARTICLE_INTERVAL == 0
+				&& cookingPot.hasActiveWork(serverLevel)) {
+			cookingPot.emitWorkParticles(serverLevel);
+		}
+	}
+
+	private void tickCooking(ServerLevel level, boolean active) {
+		CookingPotRecipeInput input = recipeInput();
+		RecipeHolder<CookingPotRecipe> recipe = recipeCheck
+				.getRecipeFor(input, level)
 				.orElse(null);
 		if (recipe == null) {
-			if (cookingPot.hasCookingState()) {
-				cookingPot.resetCooking();
-				cookingPot.setChanged();
+			if (hasCookingState()) {
+				resetCooking();
+				setChanged();
 			}
 			return;
 		}
 
-		boolean recipeChanged = !Objects.equals(cookingPot.activeRecipe, recipe.id())
-				|| cookingPot.cookTime != recipe.value().cookingTime();
-		if (cookingPot.hasCookingState() && recipeChanged) {
-			cookingPot.resetCooking();
-			cookingPot.setChanged();
+		boolean recipeChanged = !Objects.equals(activeRecipe, recipe.id())
+				|| cookTime != recipe.value().cookingTime();
+		if (hasCookingState() && recipeChanged) {
+			resetCooking();
+			setChanged();
 		}
 
 		ItemStack output = recipe.value().assemble(input);
-		if (!cookingPot.canAccept(output)) {
+		if (!canAccept(output)) {
 			return;
 		}
 
 		if (!active) {
-			cookingPot.coolProgress();
+			coolProgress();
 			return;
 		}
 
 		if (recipeChanged) {
-			cookingPot.activeRecipe = recipe.id();
-			cookingPot.cookTime = recipe.value().cookingTime();
-			cookingPot.cookProgress = 0;
+			activeRecipe = recipe.id();
+			cookTime = recipe.value().cookingTime();
+			cookProgress = 0;
 		}
 
-		if (cookingPot.cookProgress < cookingPot.cookTime) {
-			cookingPot.cookProgress++;
+		if (cookProgress < cookTime) {
+			cookProgress++;
 		}
-		if (cookingPot.cookProgress >= cookingPot.cookTime) {
-			cookingPot.tryComplete(serverLevel, recipe.id());
+		if (cookProgress >= cookTime) {
+			tryComplete(level, recipe.id());
 		}
-		cookingPot.setChanged();
+		setChanged();
+	}
+
+	private void tickPurification(boolean active) {
+		if (waterUnits == 0 || waterPurified) {
+			if (purificationProgress != 0) {
+				purificationProgress = 0;
+				setChanged();
+			}
+			return;
+		}
+
+		if (!active) {
+			if (purificationProgress > 0) {
+				purificationProgress = Math.max(0, purificationProgress - 2);
+				setChanged();
+			}
+			return;
+		}
+
+		purificationProgress++;
+		if (purificationProgress >= PURIFICATION_TIME) {
+			purificationProgress = 0;
+			waterPurified = true;
+		}
+		setChanged();
+	}
+
+	private boolean hasActiveWork(ServerLevel level) {
+		if (waterUnits > 0 && !waterPurified) {
+			return true;
+		}
+
+		CookingPotRecipeInput input = recipeInput();
+		return recipeCheck.getRecipeFor(input, level)
+				.map(recipe -> canAccept(recipe.value().assemble(input)))
+				.orElse(false);
+	}
+
+	private void emitWorkParticles(ServerLevel level) {
+		double x = worldPosition.getX() + 0.5;
+		double y = worldPosition.getY() + 0.8;
+		double z = worldPosition.getZ() + 0.5;
+		level.sendParticles(ParticleTypes.BUBBLE_POP, x, y, z, 2, 0.18, 0.05, 0.18, 0.02);
+		level.sendParticles(ParticleTypes.SMOKE, x, y + 0.12, z, 1, 0.14, 0.06, 0.14, 0.01);
 	}
 
 	private CookingPotRecipeInput recipeInput() {
@@ -336,6 +445,7 @@ public final class CookingPotBlockEntity extends BaseContainerBlockEntity {
 		waterUnits -= recipe.water();
 		if (waterUnits == 0) {
 			waterPurified = false;
+			purificationProgress = 0;
 		}
 
 		ItemStack resultSlot = items.get(RESULT_SLOT);
@@ -348,6 +458,14 @@ public final class CookingPotBlockEntity extends BaseContainerBlockEntity {
 		cookProgress = 0;
 		cookTime = DEFAULT_COOK_TIME;
 		activeRecipe = null;
+		level.playSound(
+				null,
+				worldPosition,
+				SoundEvents.BREWING_STAND_BREW,
+				SoundSource.BLOCKS,
+				1.0F,
+				1.0F
+		);
 	}
 
 	private void resetCooking() {
@@ -364,6 +482,14 @@ public final class CookingPotBlockEntity extends BaseContainerBlockEntity {
 
 		waterUnits = Mth.clamp(input.getIntOr(WATER_UNITS_KEY, 0), 0, MAX_WATER);
 		waterPurified = waterUnits > 0 && input.getBooleanOr(WATER_PURIFIED_KEY, false);
+		purificationProgress = Mth.clamp(
+				input.getIntOr(PURIFICATION_PROGRESS_KEY, 0),
+				0,
+				PURIFICATION_TIME
+		);
+		if (waterUnits == 0 || waterPurified) {
+			purificationProgress = 0;
+		}
 		cookTime = sanitizeCookTime(input.getIntOr(COOK_TIME_KEY, DEFAULT_COOK_TIME));
 		cookProgress = Mth.clamp(input.getIntOr(COOK_PROGRESS_KEY, 0), 0, cookTime);
 		activeRecipe = input.read(ACTIVE_RECIPE_KEY, Recipe.KEY_CODEC).orElse(null);
@@ -381,9 +507,14 @@ public final class CookingPotBlockEntity extends BaseContainerBlockEntity {
 		ContainerHelper.saveAllItems(output, items);
 		output.putInt(WATER_UNITS_KEY, waterUnits);
 		output.putBoolean(WATER_PURIFIED_KEY, waterPurified);
+		output.putInt(PURIFICATION_PROGRESS_KEY, purificationProgress);
 		output.putInt(COOK_PROGRESS_KEY, cookProgress);
 		output.putInt(COOK_TIME_KEY, cookTime);
 		output.storeNullable(ACTIVE_RECIPE_KEY, Recipe.KEY_CODEC, activeRecipe);
 		super.saveAdditional(output);
+	}
+
+	public record WaterPortion(int units, boolean purified) {
+		private static final WaterPortion EMPTY = new WaterPortion(0, false);
 	}
 }

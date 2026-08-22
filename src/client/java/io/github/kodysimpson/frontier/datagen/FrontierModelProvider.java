@@ -62,6 +62,7 @@ public final class FrontierModelProvider extends FabricModelProvider {
 		itemModels.generateFlatItem(FrontierItems.BANDAGE, ModelTemplates.FLAT_ITEM);
 		itemModels.generateFlatItem(FrontierItems.CANTEEN, ModelTemplates.FLAT_ITEM);
 		itemModels.generateFlatItem(FrontierItems.HERBAL_TEA, ModelTemplates.FLAT_ITEM);
+		itemModels.generateFlatItem(FrontierItems.HERB_STEW, ModelTemplates.FLAT_ITEM);
 	}
 
 	private static void registerBlockItemModel(BlockModelGenerators blockModels, Block block) {

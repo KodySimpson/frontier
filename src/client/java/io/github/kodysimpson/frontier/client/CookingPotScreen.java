@@ -53,6 +53,16 @@ public final class CookingPotScreen extends AbstractContainerScreen<CookingPotMe
 		graphics.fill(leftPos + 100, topPos + 39, leftPos + 124, topPos + 45, 0xFF3A281C);
 		graphics.fill(leftPos + 101, topPos + 40, leftPos + 101 + progressWidth, topPos + 44, 0xFFE6A23C);
 
+		int purificationWidth = Mth.floor(menu.purificationProgress() * 22.0F);
+		graphics.fill(leftPos + 100, topPos + 47, leftPos + 124, topPos + 52, 0xFF26343A);
+		graphics.fill(
+				leftPos + 101,
+				topPos + 48,
+				leftPos + 101 + purificationWidth,
+				topPos + 51,
+				0xFF66D9E8
+		);
+
 		int waterHeight = menu.waterUnits() * 3;
 		graphics.fill(leftPos + 86, topPos + 36, leftPos + 91, topPos + 50, 0xFF26343A);
 		graphics.fill(
@@ -88,6 +98,19 @@ public final class CookingPotScreen extends AbstractContainerScreen<CookingPotMe
 					0xFF5C4637,
 					false
 			);
+			if (!menu.waterPurified()) {
+				graphics.text(
+						font,
+						Component.translatable(
+								"container.frontier.cooking_pot.purification_progress",
+								menu.purificationPercent()
+						),
+						102,
+						53,
+						0xFF3F3027,
+						false
+				);
+			}
 		}
 	}
 }

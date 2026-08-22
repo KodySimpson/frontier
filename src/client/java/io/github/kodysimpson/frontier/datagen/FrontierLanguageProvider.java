@@ -35,6 +35,7 @@ public final class FrontierLanguageProvider extends FabricLanguageProvider {
 		translations.add(FrontierItems.CANTEEN, "Canteen");
 		translations.add(FrontierItems.FLINT_KNIFE, "Flint Knife");
 		translations.add(FrontierItems.HERBAL_TEA, "Herbal Tea");
+		translations.add(FrontierItems.HERB_STEW, "Herb Stew");
 		translations.add(FrontierItems.PLANT_FIBER, "Plant Fiber");
 		translations.add(FrontierItems.ROCK_SALT, "Rock Salt");
 		translations.add(FrontierItems.ROPE, "Rope");
@@ -95,9 +96,26 @@ public final class FrontierLanguageProvider extends FabricLanguageProvider {
 				"action.frontier.cooking_pot.fill.not_empty",
 				"The Cooking Pot already contains water."
 		);
+		translations.add(
+				"action.frontier.cooking_pot.canteen.pot_full",
+				"The Cooking Pot is already full."
+		);
+		translations.add(
+				"action.frontier.cooking_pot.canteen.pot_empty",
+				"The Cooking Pot has no water to collect."
+		);
+		translations.add(
+				"action.frontier.cooking_pot.canteen.into",
+				"Poured %s serving(s) into the Cooking Pot."
+		);
+		translations.add(
+				"action.frontier.cooking_pot.canteen.out",
+				"Collected %s serving(s) from the Cooking Pot."
+		);
 		translations.add("container.frontier.cooking_pot.water", "Water: %s/4");
 		translations.add("container.frontier.cooking_pot.purified", "Purified");
 		translations.add("container.frontier.cooking_pot.untreated", "Untreated");
+		translations.add("container.frontier.cooking_pot.purification_progress", "%s%%");
 
 		translations.add("advancement.frontier.fieldcraft.root.title", "Fieldcraft");
 		translations.add(

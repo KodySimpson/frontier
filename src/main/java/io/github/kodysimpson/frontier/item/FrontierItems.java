@@ -12,9 +12,11 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.food.FoodProperties;
 
 /**
  * Item instances registered by Frontier.
@@ -74,8 +76,23 @@ public final class FrontierItems {
 
 	public static final Item HERBAL_TEA = register(
 			FrontierItemKeys.HERBAL_TEA,
-			Item::new,
-			new Item.Properties().stacksTo(16)
+			properties -> new RestorativeConsumableItem(properties, 5, 6),
+			new Item.Properties()
+					.stacksTo(16)
+					.component(DataComponents.CONSUMABLE, Consumables.DEFAULT_DRINK)
+					.usingConvertsTo(Items.GLASS_BOTTLE)
+	);
+
+	public static final Item HERB_STEW = register(
+			FrontierItemKeys.HERB_STEW,
+			properties -> new RestorativeConsumableItem(properties, 3, 2),
+			new Item.Properties()
+					.stacksTo(16)
+					.food(new FoodProperties.Builder()
+							.nutrition(6)
+							.saturationModifier(0.6F)
+							.build(), Consumables.DEFAULT_FOOD)
+					.usingConvertsTo(Items.BOWL)
 	);
 
 	private static Item register(
@@ -99,6 +116,7 @@ public final class FrontierItems {
 		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(BANDAGE));
 		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(CANTEEN));
 		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(HERBAL_TEA));
+		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(HERB_STEW));
 	}
 
 	private FrontierItems() {
