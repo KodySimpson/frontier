@@ -34,6 +34,7 @@ public final class FrontierLanguageProvider extends FabricLanguageProvider {
 		translations.add(FrontierItems.BANDAGE, "Bandage");
 		translations.add(FrontierItems.CANTEEN, "Canteen");
 		translations.add(FrontierItems.FLINT_KNIFE, "Flint Knife");
+		translations.add(FrontierItems.HERBAL_TEA, "Herbal Tea");
 		translations.add(FrontierItems.PLANT_FIBER, "Plant Fiber");
 		translations.add(FrontierItems.ROCK_SALT, "Rock Salt");
 		translations.add(FrontierItems.ROPE, "Rope");
@@ -94,6 +95,9 @@ public final class FrontierLanguageProvider extends FabricLanguageProvider {
 				"action.frontier.cooking_pot.fill.not_empty",
 				"The Cooking Pot already contains water."
 		);
+		translations.add("container.frontier.cooking_pot.water", "Water: %s/4");
+		translations.add("container.frontier.cooking_pot.purified", "Purified");
+		translations.add("container.frontier.cooking_pot.untreated", "Untreated");
 
 		translations.add("advancement.frontier.fieldcraft.root.title", "Fieldcraft");
 		translations.add(

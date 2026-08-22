@@ -1,0 +1,10 @@
+{
+  "type": "frontier:cooking_pot",
+  "ingredient": "frontier:wild_herbs",
+  "container": "minecraft:glass_bottle",
+  "water": 1,
+  "result": {
+    "id": "frontier:herbal_tea"
+  },
+  "cooking_time": 200
+}

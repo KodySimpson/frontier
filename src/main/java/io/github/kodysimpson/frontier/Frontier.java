@@ -6,7 +6,9 @@ import io.github.kodysimpson.frontier.command.FrontierCommands;
 import io.github.kodysimpson.frontier.component.FrontierDataComponents;
 import io.github.kodysimpson.frontier.item.FrontierCreativeTabs;
 import io.github.kodysimpson.frontier.item.FrontierItems;
+import io.github.kodysimpson.frontier.menu.FrontierMenus;
 import io.github.kodysimpson.frontier.network.FrontierNetworking;
+import io.github.kodysimpson.frontier.recipe.FrontierRecipes;
 import io.github.kodysimpson.frontier.survival.FrontierAttachments;
 import io.github.kodysimpson.frontier.survival.SurvivalNeeds;
 import io.github.kodysimpson.frontier.worldgen.FrontierWorldGeneration;
@@ -32,6 +34,8 @@ public final class Frontier implements ModInitializer {
 		FrontierDataComponents.initialize();
 		FrontierAttachments.initialize();
 		FrontierItems.initialize();
+		FrontierRecipes.initialize();
+		FrontierMenus.initialize();
 		FrontierNetworking.initialize();
 		FrontierBlocks.initialize();
 		FrontierBlockEntities.initialize();

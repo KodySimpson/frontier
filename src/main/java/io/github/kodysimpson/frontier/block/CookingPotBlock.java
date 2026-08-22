@@ -119,6 +119,21 @@ public final class CookingPotBlock extends BaseEntityBlock {
 	}
 
 	@Override
+	protected InteractionResult useWithoutItem(
+			BlockState state,
+			Level level,
+			BlockPos pos,
+			Player player,
+			BlockHitResult hitResult
+	) {
+		if (!level.isClientSide()
+				&& level.getBlockEntity(pos) instanceof CookingPotBlockEntity cookingPot) {
+			player.openMenu(cookingPot);
+		}
+		return InteractionResult.SUCCESS;
+	}
+
+	@Override
 	protected VoxelShape getShape(
 			BlockState state,
 			BlockGetter level,

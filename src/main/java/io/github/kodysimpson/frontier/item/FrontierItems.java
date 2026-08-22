@@ -72,6 +72,12 @@ public final class FrontierItems {
 					.component(FrontierDataComponents.CANTEEN_CONTENTS, CanteenContents.EMPTY)
 	);
 
+	public static final Item HERBAL_TEA = register(
+			FrontierItemKeys.HERBAL_TEA,
+			Item::new,
+			new Item.Properties().stacksTo(16)
+	);
+
 	private static Item register(
 			ResourceKey<Item> itemKey,
 			Function<Item.Properties, Item> itemFactory,
@@ -92,6 +98,7 @@ public final class FrontierItems {
 		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(ROCK_SALT));
 		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(BANDAGE));
 		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(CANTEEN));
+		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(HERBAL_TEA));
 	}
 
 	private FrontierItems() {
