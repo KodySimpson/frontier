@@ -48,8 +48,8 @@ jobs:
             build/libs/*.jar
             build/reports/**
             build/test-results/**
-            run/gametest/logs/**
-            run/gametest/crash-reports/**
+            build/run/gameTest/logs/**
+            build/run/gameTest/crash-reports/**
 
   production-client-smoke:
     name: Automated production-client smoke
