@@ -1,6 +1,7 @@
 package io.github.kodysimpson.frontier.entity;
 
 import io.github.kodysimpson.frontier.Frontier;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -9,7 +10,11 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
  * Entity types and default attributes owned by Frontier.
@@ -29,13 +34,28 @@ public final class FrontierEntities {
 	);
 
 	public static void initialize() {
+		SpawnPlacements.register(
+				BOAR,
+				SpawnPlacementTypes.ON_GROUND,
+				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				BoarEntity::checkBoarSpawnRules
+		);
+		BiomeModifications.addSpawn(
+				context -> context.hasTag(BiomeTags.IS_FOREST) || context.hasTag(BiomeTags.IS_TAIGA),
+				MobCategory.CREATURE,
+				BOAR,
+				6,
+				2,
+				4
+		);
 		FabricDefaultAttributeRegistry.register(
 				BOAR,
 				Mob.createMobAttributes()
-						.add(Attributes.MAX_HEALTH, 16.0D)
-						.add(Attributes.MOVEMENT_SPEED, 0.25D)
-						.add(Attributes.ATTACK_DAMAGE, 4.0D)
-						.add(Attributes.FOLLOW_RANGE, 16.0D)
+						.add(Attributes.MAX_HEALTH, 20.0D)
+						.add(Attributes.MOVEMENT_SPEED, 0.27D)
+						.add(Attributes.ATTACK_DAMAGE, 5.0D)
+						.add(Attributes.FOLLOW_RANGE, 20.0D)
+						.add(Attributes.ATTACK_KNOCKBACK, 0.5D)
 		);
 		Frontier.LOGGER.info("Registered entity {}.", BuiltInRegistries.ENTITY_TYPE.getKey(BOAR));
 	}

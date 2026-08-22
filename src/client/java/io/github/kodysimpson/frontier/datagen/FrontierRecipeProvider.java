@@ -15,9 +15,12 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CookingBookCategory;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 
 /**
@@ -39,6 +42,34 @@ public final class FrontierRecipeProvider extends FabricRecipeProvider {
 		return new RecipeProvider(registryLookup, output) {
 			@Override
 			public void buildRecipes() {
+				SimpleCookingRecipeBuilder.smelting(
+						Ingredient.of(FrontierItems.RAW_BOAR_MEAT),
+						RecipeCategory.FOOD,
+						CookingBookCategory.FOOD,
+						FrontierItems.COOKED_BOAR_MEAT,
+						0.35F,
+						200
+				)
+						.unlockedBy("has_raw_boar_meat", has(FrontierItems.RAW_BOAR_MEAT))
+						.save(output, Frontier.id("cooked_boar_meat_from_smelting").toString());
+
+				SimpleCookingRecipeBuilder.smoking(
+						Ingredient.of(FrontierItems.RAW_BOAR_MEAT),
+						RecipeCategory.FOOD,
+						FrontierItems.COOKED_BOAR_MEAT,
+						0.35F,
+						100
+				)
+						.unlockedBy("has_raw_boar_meat", has(FrontierItems.RAW_BOAR_MEAT))
+						.save(output, Frontier.id("cooked_boar_meat_from_smoking").toString());
+
+				shaped(RecipeCategory.MISC, Items.LEATHER)
+						.define('#', FrontierItems.BOAR_HIDE)
+						.pattern("##")
+						.pattern("##")
+						.unlockedBy("has_boar_hide", has(FrontierItems.BOAR_HIDE))
+						.save(output, Frontier.id("leather_from_boar_hide").toString());
+
 				shaped(RecipeCategory.TOOLS, FrontierItems.CANTEEN)
 						.define('L', Items.LEATHER)
 						.define('R', FrontierItems.ROPE)

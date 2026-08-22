@@ -33,6 +33,10 @@ public final class FrontierCreativeTabs {
 				output.accept(FrontierItems.HERBAL_TEA);
 				output.accept(FrontierItems.HERB_STEW);
 				output.accept(FrontierItems.BOAR_SPAWN_EGG);
+				output.accept(FrontierItems.RAW_BOAR_MEAT);
+				output.accept(FrontierItems.COOKED_BOAR_MEAT);
+				output.accept(FrontierItems.BOAR_HIDE);
+				output.accept(FrontierItems.BOAR_STEW);
 				output.accept(FrontierBlocks.TRAIL_MARKER.asItem());
 				output.accept(FrontierBlocks.ROCK_SALT_ORE.asItem());
 				output.accept(FrontierBlocks.COOKING_POT.asItem());

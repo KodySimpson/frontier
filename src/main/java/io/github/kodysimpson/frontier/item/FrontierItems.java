@@ -24,6 +24,19 @@ import net.minecraft.world.food.FoodProperties;
  * Item instances registered by Frontier.
  */
 public final class FrontierItems {
+	private static final FoodProperties RAW_BOAR_MEAT_FOOD = new FoodProperties.Builder()
+			.nutrition(3)
+			.saturationModifier(0.3F)
+			.build();
+	private static final FoodProperties COOKED_BOAR_MEAT_FOOD = new FoodProperties.Builder()
+			.nutrition(8)
+			.saturationModifier(0.8F)
+			.build();
+	private static final FoodProperties BOAR_STEW_FOOD = new FoodProperties.Builder()
+			.nutrition(10)
+			.saturationModifier(0.8F)
+			.build();
+
 	private static final Consumable BANDAGE_CONSUMABLE = Consumable.builder()
 			.consumeSeconds(1.6F)
 			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0)))
@@ -103,6 +116,33 @@ public final class FrontierItems {
 			new Item.Properties().spawnEgg(FrontierEntities.BOAR)
 	);
 
+	public static final Item RAW_BOAR_MEAT = register(
+			FrontierItemKeys.RAW_BOAR_MEAT,
+			Item::new,
+			new Item.Properties().food(RAW_BOAR_MEAT_FOOD, Consumables.DEFAULT_FOOD)
+	);
+
+	public static final Item COOKED_BOAR_MEAT = register(
+			FrontierItemKeys.COOKED_BOAR_MEAT,
+			Item::new,
+			new Item.Properties().food(COOKED_BOAR_MEAT_FOOD, Consumables.DEFAULT_FOOD)
+	);
+
+	public static final Item BOAR_HIDE = register(
+			FrontierItemKeys.BOAR_HIDE,
+			Item::new,
+			new Item.Properties()
+	);
+
+	public static final Item BOAR_STEW = register(
+			FrontierItemKeys.BOAR_STEW,
+			properties -> new RestorativeConsumableItem(properties, 4, 4),
+			new Item.Properties()
+					.stacksTo(1)
+					.food(BOAR_STEW_FOOD, Consumables.DEFAULT_FOOD)
+					.usingConvertsTo(Items.BOWL)
+	);
+
 	private static Item register(
 			ResourceKey<Item> itemKey,
 			Function<Item.Properties, Item> itemFactory,
@@ -126,6 +166,10 @@ public final class FrontierItems {
 		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(HERBAL_TEA));
 		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(HERB_STEW));
 		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(BOAR_SPAWN_EGG));
+		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(RAW_BOAR_MEAT));
+		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(COOKED_BOAR_MEAT));
+		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(BOAR_HIDE));
+		Frontier.LOGGER.info("Registered item {}.", BuiltInRegistries.ITEM.getKey(BOAR_STEW));
 	}
 
 	private FrontierItems() {

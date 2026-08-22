@@ -19,6 +19,10 @@ public final class FrontierItemKeys {
 	public static final ResourceKey<Item> HERBAL_TEA = create("herbal_tea");
 	public static final ResourceKey<Item> HERB_STEW = create("herb_stew");
 	public static final ResourceKey<Item> BOAR_SPAWN_EGG = create("boar_spawn_egg");
+	public static final ResourceKey<Item> RAW_BOAR_MEAT = create("raw_boar_meat");
+	public static final ResourceKey<Item> COOKED_BOAR_MEAT = create("cooked_boar_meat");
+	public static final ResourceKey<Item> BOAR_HIDE = create("boar_hide");
+	public static final ResourceKey<Item> BOAR_STEW = create("boar_stew");
 
 	private static ResourceKey<Item> create(String path) {
 		return ResourceKey.create(Registries.ITEM, Frontier.id(path));

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_boar_hide": {
+      "conditions": {
+        "items": [
+          {
+            "items": "frontier:boar_hide"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "frontier:leather_from_boar_hide"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_boar_hide"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "frontier:leather_from_boar_hide"
+    ]
+  }
+}

@@ -17,6 +17,7 @@ public final class FrontierDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(FrontierItemTagProvider::new);
 		pack.addProvider(FrontierRecipeProvider::new);
 		pack.addProvider(FrontierBlockLootTableProvider::new);
+		pack.addProvider(FrontierEntityLootTableProvider::new);
 		pack.addProvider(FrontierAdvancementProvider::new);
 	}
 }

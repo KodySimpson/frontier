@@ -64,6 +64,10 @@ public final class FrontierModelProvider extends FabricModelProvider {
 		itemModels.generateFlatItem(FrontierItems.HERBAL_TEA, ModelTemplates.FLAT_ITEM);
 		itemModels.generateFlatItem(FrontierItems.HERB_STEW, ModelTemplates.FLAT_ITEM);
 		itemModels.generateFlatItem(FrontierItems.BOAR_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
+		itemModels.generateFlatItem(FrontierItems.RAW_BOAR_MEAT, ModelTemplates.FLAT_ITEM);
+		itemModels.generateFlatItem(FrontierItems.COOKED_BOAR_MEAT, ModelTemplates.FLAT_ITEM);
+		itemModels.generateFlatItem(FrontierItems.BOAR_HIDE, ModelTemplates.FLAT_ITEM);
+		itemModels.generateFlatItem(FrontierItems.BOAR_STEW, ModelTemplates.FLAT_ITEM);
 	}
 
 	private static void registerBlockItemModel(BlockModelGenerators blockModels, Block block) {

@@ -43,6 +43,10 @@ public final class FrontierLanguageProvider extends FabricLanguageProvider {
 		translations.add(FrontierItems.WILD_HERBS, "Wild Herbs");
 		translations.add(FrontierItems.BOAR_SPAWN_EGG, "Boar Spawn Egg");
 		translations.add(FrontierEntities.BOAR, "Boar");
+		translations.add(FrontierItems.RAW_BOAR_MEAT, "Raw Boar Meat");
+		translations.add(FrontierItems.COOKED_BOAR_MEAT, "Cooked Boar Meat");
+		translations.add(FrontierItems.BOAR_HIDE, "Boar Hide");
+		translations.add(FrontierItems.BOAR_STEW, "Boar Stew");
 
 		translations.add(FrontierCreativeTabs.FRONTIER_KEY, "Frontier");
 		translations.add(FrontierItemTags.KNIFE_BLADE_MATERIALS, "Knife Blade Materials");

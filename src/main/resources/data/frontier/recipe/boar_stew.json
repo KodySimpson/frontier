@@ -1,0 +1,11 @@
+{
+  "type": "frontier:cooking_pot",
+  "ingredient": "frontier:raw_boar_meat",
+  "addition": "frontier:wild_herbs",
+  "container": "minecraft:bowl",
+  "water": 2,
+  "result": {
+    "id": "frontier:boar_stew"
+  },
+  "cooking_time": 400
+}
