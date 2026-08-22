@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validation:
+    name: Unit, GameTest, datagen, and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Verify deterministic generated resources
+        run: |
+          ./gradlew --stacktrace runDatagen
+          git diff --exit-code
+
+      - name: Run checks and build release candidate
+        run: ./gradlew --stacktrace clean check build
+
+      - name: Upload validation evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontier-validation-${{ github.run_id }}
+          if-no-files-found: ignore
+          path: |
+            build/libs/*.jar
+            build/reports/**
+            build/test-results/**
+            run/gametest/logs/**
+            run/gametest/crash-reports/**
+
+  production-client-smoke:
+    name: Automated production-client smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Run bounded production-client GameTest
+        run: ./gradlew --stacktrace runProductionClientGameTest
+
+      - name: Upload client-smoke evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontier-production-client-smoke-${{ github.run_id }}
+          if-no-files-found: ignore
+          path: |
+            build/run/productionClientGameTest/logs/**
+            build/run/productionClientGameTest/screenshots/**
+            build/run/productionClientGameTest/crash-reports/**

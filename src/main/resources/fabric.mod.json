@@ -4,6 +4,7 @@
   "version": "${version}",
   "name": "Frontier",
   "description": "A cohesive Survival+ expansion built throughout the Minecraft Fabric 26.2 Mega Course.",
+  "icon": "assets/frontier/icon.png",
   "authors": [
     "Kody Simpson"
   ],

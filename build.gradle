@@ -26,6 +26,14 @@ fabricApi {
 	configureDataGeneration() {
 		client = true
 	}
+
+	configureTests {
+		createSourceSet = true
+		modId = "frontier-test"
+		enableGameTests = true
+		enableClientGameTests = true
+		eula = true
+	}
 }
 
 dependencies {
@@ -35,6 +43,27 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	testImplementation "net.fabricmc:fabric-loader-junit:${project.loader_version}"
+	productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+test {
+	useJUnitPlatform()
+}
+
+def gametestJar = tasks.register("gametestJar", Jar) {
+	archiveClassifier = "gametest"
+	from sourceSets.gametest.output
+}
+
+tasks.register("runProductionClientGameTest", net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+	dependsOn gametestJar
+	mods.from(gametestJar)
+	jvmArgs.add("-Dfabric.client.gametest")
+	jvmArgs.add("-Dfabric.client.gametest.modid=frontier-test")
+	runDir = layout.buildDirectory.dir("run/productionClientGameTest")
+	// Loom automatically enables XVFB on Linux CI and leaves it disabled for local Windows runs.
 }
 
 processResources {
@@ -48,6 +77,11 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+	preserveFileTimestamps = false
+	reproducibleFileOrder = true
 }
 
 java {

@@ -60,7 +60,7 @@ public final class SurvivalData {
 		return set(player, type, clamp((long) get(player, type) + amount));
 	}
 
-	private static int clamp(long value) {
+	static int clamp(long value) {
 		return (int) Math.max(MIN_STAT, Math.min(MAX_STAT, value));
 	}
 
